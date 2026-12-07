@@ -123,10 +123,10 @@ With more than one worker online, service tools need `worker_id` (from `list_wor
 
 ## Support this project
 
-**Disclosure.** The referrals hub carries affiliate and referral links: if you sign up through them, the maintainer may earn a commission or a referral reward, at no extra cost to you.
+Some links below are referral links — using them supports this project at no extra cost to you.
 
 - Hosting discounts and the other offers are on the [referrals hub](https://geiserx.github.io/referrals/).
-- A star on [GitHub](https://github.com/GeiserX/cashpilot-mcp) helps other people find the project. You can also back the work on [GitHub Sponsors](https://github.com/sponsors/geiserx), [Patreon](https://www.patreon.com/geiser) or [Buy Me a Coffee](https://www.buymeacoffee.com/geiser).
+- A star on [GitHub](https://github.com/GeiserX/cashpilot-mcp) helps other people find the project. You can also back the work on [GitHub Sponsors](https://github.com/sponsors/geiserx) or [Buy Me a Coffee](https://www.buymeacoffee.com/geiser).
 
 ## License
 
