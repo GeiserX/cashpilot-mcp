@@ -121,6 +121,19 @@ With more than one worker online, service tools need `worker_id` (from `list_wor
 
 [CashPilot](https://github.com/GeiserX/CashPilot), the self-hosted dashboard for every earner and every box that this server talks to.
 
+## Useful tools & discounts
+
+If you are growing the fleet that CashPilot runs, these tools and discounts pair well with cashpilot-mcp:
+
+- **[Seeed Studio](https://www.seeedstudio.com/?ref=z9chjIn)** — single-board computers and reComputer mini PCs to run more CashPilot workers at home.
+- **[FreshMiners](https://freshminers.com/?ref=35)** — miners and homelab hardware shipped from the EU, for more devices earning in CashPilot.
+- **[CoinTracking](https://cointracking.info?ref=G962413)** — crypto tax reports and portfolio tracking for what your CashPilot services pay out; **10% off** paid plans with code `G962413`.
+- **[CoinLedger](https://coinledger.io?fpr=yzipn7)** — crypto tax reports built from your wallet and exchange history; **10% off** with code `CRYPTOTAX10`.
+- **[Better Stack](https://betterstack.com/?ref=b-kcns)** — uptime monitoring and alerts for your CashPilot dashboard and workers.
+- More tools and discounts across GeiserX projects: **[geiserx.github.io/referrals](https://geiserx.github.io/referrals/)**.
+
+<sub>Some links above may be affiliate links — if you use them, the author may earn a small commission at no extra cost to you, which helps keep this project maintained. Direct support: [GitHub Sponsors](https://github.com/sponsors/geiserx) · [Buy Me a Coffee](https://www.buymeacoffee.com/geiser).</sub>
+
 ## License
 
 [GPL-3.0-or-later](https://github.com/GeiserX/cashpilot-mcp/blob/main/LICENSE)
