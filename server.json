@@ -1,8 +1,8 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.GeiserX/cashpilot-mcp",
-  "title": "CashPilot",
-  "description": "MCP server for CashPilot: earnings, fleet health and control of bandwidth, DePIN and mining earners",
+  "title": "CashPilotClub",
+  "description": "MCP server for CashPilotClub: earnings, fleet health and control of bandwidth, DePIN and mining earners",
   "repository": {
     "url": "https://github.com/GeiserX/cashpilot-mcp",
     "source": "github",
@@ -30,14 +30,14 @@
       "environmentVariables": [
         {
           "name": "CASHPILOT_URL",
-          "description": "CashPilot instance URL (e.g. http://localhost:8080)",
+          "description": "CashPilotClub instance URL (e.g. http://localhost:8080)",
           "isRequired": true,
           "format": "string",
           "isSecret": false
         },
         {
           "name": "CASHPILOT_API_KEY",
-          "description": "CashPilot API key: the admin key (CASHPILOT_ADMIN_API_KEY) for full control, or the read-only key (CASHPILOT_READONLY_API_KEY) together with CASHPILOT_READ_ONLY=1. Not the fleet key.",
+          "description": "CashPilotClub API key: the admin key (CASHPILOT_ADMIN_API_KEY) for full control, or the read-only key (CASHPILOT_READONLY_API_KEY) together with CASHPILOT_READ_ONLY=1. Not the fleet key.",
           "isRequired": true,
           "format": "string",
           "isSecret": true
@@ -62,7 +62,7 @@
         {
           "type": "named",
           "name": "--network",
-          "description": "CashPilot's compose network, so the container reaches cashpilot-ui. docker network ls shows its name.",
+          "description": "CashPilotClub's compose network, so the container reaches cashpilot-ui. docker network ls shows its name.",
           "valueHint": "cashpilot_cashpilot_owned",
           "isRequired": true,
           "format": "string"
@@ -79,14 +79,14 @@
         },
         {
           "name": "CASHPILOT_URL",
-          "description": "CashPilot URL as the container sees it, e.g. http://cashpilot-ui:8080. The container must join CashPilot's compose network (see docs/getting-started.md)",
+          "description": "CashPilotClub URL as the container sees it, e.g. http://cashpilot-ui:8080. The container must join CashPilotClub's compose network (see docs/getting-started.md)",
           "isRequired": true,
           "format": "string",
           "isSecret": false
         },
         {
           "name": "CASHPILOT_API_KEY",
-          "description": "CashPilot API key: the admin key (CASHPILOT_ADMIN_API_KEY) for full control, or the read-only key (CASHPILOT_READONLY_API_KEY) together with CASHPILOT_READ_ONLY=1. Not the fleet key.",
+          "description": "CashPilotClub API key: the admin key (CASHPILOT_ADMIN_API_KEY) for full control, or the read-only key (CASHPILOT_READONLY_API_KEY) together with CASHPILOT_READ_ONLY=1. Not the fleet key.",
           "isRequired": true,
           "format": "string",
           "isSecret": true

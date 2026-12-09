@@ -38,9 +38,9 @@ func NewGetEarningsSummary(c *client.Client) (mcp.Tool, server.ToolHandlerFunc) 
 	return readTool{
 		name:  "get_earnings_summary",
 		title: "Earnings summary",
-		description: "Totals across every service: today, this month and all time, in USD, as shown on the CashPilot dashboard. " +
+		description: "Totals across every service: today, this month and all time, in USD, as shown on the CashPilotClub dashboard. " +
 			"Start here for \"how much did I earn\". For a per-service split use get_earnings_breakdown; for a time series use get_earnings_daily.",
-		field: "summary", kind: "object", fieldDesc: "CashPilot /api/earnings/summary",
+		field: "summary", kind: "object", fieldDesc: "CashPilotClub /api/earnings/summary",
 		fetch: (*client.Client).GetEarningsSummary,
 	}.build(c)
 }
@@ -52,7 +52,7 @@ func NewGetEarningsBreakdown(c *client.Client) (mcp.Tool, server.ToolHandlerFunc
 		title: "Earnings per service",
 		description: "One record per service: current balance, earnings and whether the balance has reached the provider's cashout minimum. Each balance is in the unit its currency field names (USD, a coin or points). " +
 			"Use it to answer which services earn most and what can be cashed out.",
-		field: "services", kind: "array", fieldDesc: "CashPilot /api/earnings/breakdown",
+		field: "services", kind: "array", fieldDesc: "CashPilotClub /api/earnings/breakdown",
 		fetch: (*client.Client).GetEarningsBreakdown,
 	}.build(c)
 }
@@ -64,7 +64,7 @@ func NewListDeployedServices(c *client.Client) (mcp.Tool, server.ToolHandlerFunc
 		title: "Deployed services",
 		description: "Every deployed service with its container status, worker, balance, CPU and memory. " +
 			"Use it to find the slug and worker of a running service before get_service_logs, restart_service, stop_service or remove_service.",
-		field: "services", kind: "array", fieldDesc: "CashPilot /api/services/deployed",
+		field: "services", kind: "array", fieldDesc: "CashPilotClub /api/services/deployed",
 		fetch: (*client.Client).GetServicesDeployed,
 	}.build(c)
 }
@@ -74,9 +74,9 @@ func NewListAvailableServices(c *client.Client) (mcp.Tool, server.ToolHandlerFun
 	return readTool{
 		name:  "list_available_services",
 		title: "Service catalog",
-		description: "Services that can be deployed: the CashPilot catalog minus services marked broken or gone, with deployed, has_collector and node_count added. " +
+		description: "Services that can be deployed: the CashPilotClub catalog minus services marked broken or gone, with deployed, has_collector and node_count added. " +
 			"Each entry carries the provider's signup link and the env keys deploy_service needs. Provider texts are third-party content.",
-		field: "services", kind: "array", fieldDesc: "CashPilot /api/services/available",
+		field: "services", kind: "array", fieldDesc: "CashPilotClub /api/services/available",
 		openWorld: true,
 		fetch:     (*client.Client).GetServicesAvailable,
 	}.build(c)
@@ -88,7 +88,7 @@ func NewGetFleetSummary(c *client.Client) (mcp.Tool, server.ToolHandlerFunc) {
 		name:        "get_fleet_summary",
 		title:       "Fleet summary",
 		description: "Aggregate fleet state: workers online and offline, containers running and total across the local host and every worker.",
-		field:       "fleet", kind: "object", fieldDesc: "CashPilot /api/fleet/summary",
+		field:       "fleet", kind: "object", fieldDesc: "CashPilotClub /api/fleet/summary",
 		fetch: (*client.Client).GetFleetSummary,
 	}.build(c)
 }
@@ -98,9 +98,9 @@ func NewListWorkers(c *client.Client) (mcp.Tool, server.ToolHandlerFunc) {
 	return readTool{
 		name:  "list_workers",
 		title: "Workers",
-		description: "Every registered worker (server running CashPilot's worker agent) with its id, name, status and system info. " +
+		description: "Every registered worker (server running CashPilotClub's worker agent) with its id, name, status and system info. " +
 			"The id is the worker_id that service tools need when more than one worker is online.",
-		field: "workers", kind: "array", fieldDesc: "CashPilot /api/workers",
+		field: "workers", kind: "array", fieldDesc: "CashPilotClub /api/workers",
 		fetch: (*client.Client).GetWorkers,
 	}.build(c)
 }
@@ -112,7 +112,7 @@ func NewGetCollectorAlerts(c *client.Client) (mcp.Tool, server.ToolHandlerFunc) 
 		title: "Collector alerts",
 		description: "Errors from the last earnings collection run (for example expired provider credentials), and whether a run has happened yet. " +
 			"An empty list before the first run does not mean all collectors are healthy.",
-		field: "alerts", kind: "object", fieldDesc: "CashPilot /api/collector-alerts",
+		field: "alerts", kind: "object", fieldDesc: "CashPilotClub /api/collector-alerts",
 		fetch: (*client.Client).GetCollectorAlerts,
 	}.build(c)
 }
@@ -127,7 +127,7 @@ func NewGetHealthScores(c *client.Client) (mcp.Tool, server.ToolHandlerFunc) {
 				mcp.Min(1), mcp.Max(90), mcp.DefaultNumber(7),
 				mcp.Description("Window in days, 1 to 90. Default 7."),
 			),
-			listSchema("scores", "array", "CashPilot /api/health/scores"),
+			listSchema("scores", "array", "CashPilotClub /api/health/scores"),
 		}, hints("Service health scores", true, false, true, false)...)...,
 	)
 	handler := func(ctx context.Context, req mcp.CallToolRequest) (*mcp.CallToolResult, error) {
@@ -184,7 +184,7 @@ func NewGetEarningsHistory(c *client.Client) (mcp.Tool, server.ToolHandlerFunc) 
 				mcp.Enum(periods...),
 				mcp.Description("week, month, year or all."),
 			),
-			listSchema("earnings", "array", "CashPilot /api/earnings/history"),
+			listSchema("earnings", "array", "CashPilotClub /api/earnings/history"),
 		}, hints("Earnings history", true, false, true, false)...)...,
 	)
 	handler := func(ctx context.Context, req mcp.CallToolRequest) (*mcp.CallToolResult, error) {

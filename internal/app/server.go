@@ -28,7 +28,7 @@ type Options struct {
 	ReadOnly bool
 }
 
-const about = `CashPilot runs passive-income and bandwidth-sharing services (Honeygain, EarnApp, Mysterium, ...) as containers on one or more workers and collects their earnings.`
+const about = `CashPilotClub runs passive-income and bandwidth-sharing services (Honeygain, EarnApp, Mysterium, ...) as containers on one or more workers and collects their earnings.`
 
 const instructions = about + ` Totals (get_earnings_summary, get_earnings_daily) are USD. A per-service balance is in that service's own unit (USD, a coin such as MYST or BTC, or points), named by its currency field. Read each balance in the unit its currency field names, and never assume USD.
 
@@ -65,8 +65,8 @@ func NewServer(cp *client.Client, opts Options) *server.MCPServer {
 	s := server.NewMCPServer(
 		Name,
 		version.Version,
-		server.WithTitle("CashPilot"),
-		server.WithDescription("Monitor passive-income earnings and manage the services and workers of a CashPilot fleet."),
+		server.WithTitle("CashPilotClub"),
+		server.WithDescription("Monitor passive-income earnings and manage the services and workers of a CashPilotClub fleet."),
 		server.WithWebsiteURL("https://github.com/GeiserX/cashpilot-mcp"),
 		server.WithIcons(mcp.Icon{
 			Src:      "https://raw.githubusercontent.com/GeiserX/CashPilot/main/docs/images/icon.svg",

@@ -34,7 +34,7 @@ func NewRemoveService(c *client.Client) (mcp.Tool, server.ToolHandlerFunc) {
 		if err != nil {
 			return mcp.NewToolResultError(err.Error()), nil
 		}
-		return mcp.NewToolResultText(fmt.Sprintf("Service %s removed (volumes kept). CashPilot answered: %s", slug, resp)), nil
+		return mcp.NewToolResultText(fmt.Sprintf("Service %s removed (volumes kept). CashPilotClub answered: %s", slug, resp)), nil
 	}
 
 	return tool, handler

@@ -96,7 +96,7 @@ const (
 )
 
 func (e *APIError) Error() string {
-	msg := fmt.Sprintf("CashPilot answered %d", e.Status)
+	msg := fmt.Sprintf("CashPilotClub answered %d", e.Status)
 	if e.Detail != "" {
 		msg += ": " + e.Detail
 		if e.Code != "" && e.Code != e.Detail {
@@ -181,7 +181,7 @@ func (c *Client) do(hc *http.Client, req *http.Request) ([]byte, error) {
 		return nil, transportError(req.Context(), err)
 	}
 	if len(b) > MaxResponseBytes {
-		return nil, fmt.Errorf("CashPilot response is larger than %d MiB; refusing it", MaxResponseBytes>>20)
+		return nil, fmt.Errorf("CashPilotClub response is larger than %d MiB; refusing it", MaxResponseBytes>>20)
 	}
 	return b, nil
 }
@@ -189,15 +189,15 @@ func (c *Client) do(hc *http.Client, req *http.Request) ([]byte, error) {
 // transportError keeps the CashPilot URL out of what the model sees. The full
 // error, which names the host, goes to the operator's log (stderr).
 func transportError(ctx context.Context, err error) error {
-	log.Printf("CashPilot request failed: %v", err)
+	log.Printf("CashPilotClub request failed: %v", err)
 	if ctx.Err() != nil {
 		return ctx.Err()
 	}
 	var ue *url.Error
 	if errors.As(err, &ue) && ue.Timeout() {
-		return errors.New("CashPilot did not answer in time")
+		return errors.New("CashPilotClub did not answer in time")
 	}
-	return errors.New("could not reach CashPilot: check CASHPILOT_URL and that the instance is running")
+	return errors.New("could not reach CashPilotClub: check CASHPILOT_URL and that the instance is running")
 }
 
 // codePattern and the two below accept only the shapes CashPilot sends, so
@@ -267,7 +267,7 @@ func detailOf(body []byte, e *APIError) {
 
 // ErrInvalidContainers is returned before any request is sent for a
 // replacement map that is not one CashPilot sent.
-var ErrInvalidContainers = fmt.Errorf("replace_containers must be the map from CashPilot's refusal, copied unchanged: "+
+var ErrInvalidContainers = fmt.Errorf("replace_containers must be the map from CashPilotClub's refusal, copied unchanged: "+
 	"copy number (\"1\", or \"p3\" for a proxied copy) to container id or \"none\", at most %d entries", maxReportedCopies)
 
 // ValidateContainers reports whether m has the shape of the

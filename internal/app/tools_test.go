@@ -221,7 +221,7 @@ func (f *fakeCashPilot) last(t *testing.T) (*http.Request, string) {
 	f.mu.Lock()
 	defer f.mu.Unlock()
 	if len(f.requests) == 0 {
-		t.Fatal("no request reached CashPilot")
+		t.Fatal("no request reached CashPilotClub")
 	}
 	return f.requests[len(f.requests)-1], f.bodies[len(f.bodies)-1]
 }
@@ -292,7 +292,7 @@ func TestTools_input_schema_is_enforced_by_the_server(t *testing.T) {
 		}
 	}
 	if n := f.count(); n != 0 {
-		t.Errorf("invalid calls reached CashPilot %d times", n)
+		t.Errorf("invalid calls reached CashPilotClub %d times", n)
 	}
 }
 
@@ -349,7 +349,7 @@ func TestTools_deploy_sends_the_owners_confirmation(t *testing.T) {
 		"slug": "earnapp", "replace_containers": map[string]any{"1": "not-an-id"},
 	})
 	if !res.IsError || f.count() != 1 {
-		t.Errorf("a bad container id reached CashPilot or passed: %+v", res)
+		t.Errorf("a bad container id reached CashPilotClub or passed: %+v", res)
 	}
 }
 
@@ -385,7 +385,7 @@ func TestTools_read_only_mode_refuses_a_hidden_tool(t *testing.T) {
 		t.Fatalf("remove_service ran in read-only mode: %s", r.Result)
 	}
 	if f.count() != 0 {
-		t.Error("a request reached CashPilot")
+		t.Error("a request reached CashPilotClub")
 	}
 }
 
@@ -450,7 +450,7 @@ func TestProtocol_cache_hints_and_identity(t *testing.T) {
 	}
 	_ = json.Unmarshal(r.Result, &disc)
 	info := disc.Meta["io.modelcontextprotocol/serverInfo"]
-	if disc.Instructions == "" || info.Name != Name || info.Title != "CashPilot" || info.Website == "" {
+	if disc.Instructions == "" || info.Name != Name || info.Title != "CashPilotClub" || info.Website == "" {
 		t.Errorf("discover identity incomplete: %s", r.Result)
 	}
 }

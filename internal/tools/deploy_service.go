@@ -19,12 +19,12 @@ import (
 func NewDeployService(c *client.Client) (mcp.Tool, server.ToolHandlerFunc) {
 	tool := mcp.NewTool("deploy_service",
 		append([]mcp.ToolOption{
-			mcp.WithDescription("Deploy a catalog service on one worker: CashPilot pulls the image and starts its container(s). " +
+			mcp.WithDescription("Deploy a catalog service on one worker: CashPilotClub pulls the image and starts its container(s). " +
 				"Keys left out of env keep their saved values. The env keys a service needs (account email, token, ...) are listed in list_available_services. Can take a few minutes. " +
-				"A redeploy, or a new number of instances for a running service, replaces running containers. CashPilot 3.0 and later do that only after the owner agrees: " +
+				"A redeploy, or a new number of instances for a running service, replaces running containers. CashPilotClub 3.0 and later do that only after the owner agrees: " +
 				"the first call replaces nothing and lists the containers it would replace. Show that list to the owner. " +
 				"If the owner agrees, call again with the same arguments plus replace_containers, copied from that answer. " +
-				"Older CashPilot redeploys at once."),
+				"Older CashPilotClub redeploys at once."),
 			slugParam("Service to deploy."),
 			mcp.WithObject("env",
 				mcp.AdditionalProperties(map[string]any{"type": "string"}),
@@ -32,11 +32,11 @@ func NewDeployService(c *client.Client) (mcp.Tool, server.ToolHandlerFunc) {
 			),
 			mcp.WithString("hostname",
 				mcp.MaxLength(63),
-				mcp.Description("Device name the provider shows for this node. Default: CashPilot's own."),
+				mcp.Description("Device name the provider shows for this node. Default: CashPilotClub's own."),
 			),
 			mcp.WithInteger("instances",
 				mcp.Min(1), mcp.Max(MaxInstances),
-				mcp.Description("Copies to run on this worker, 1 to 10. Many providers allow one per IP; CashPilot refuses more where that is the case. Default: keep the current number, 1 for a new deployment."),
+				mcp.Description("Copies to run on this worker, 1 to 10. Many providers allow one per IP; CashPilotClub refuses more where that is the case. Default: keep the current number, 1 for a new deployment."),
 			),
 			workerParam(),
 			mcp.WithObject("replace_containers",
@@ -105,7 +105,7 @@ func NewDeployService(c *client.Client) (mcp.Tool, server.ToolHandlerFunc) {
 			}
 			return mcp.NewToolResultError(err.Error()), nil
 		}
-		return mcp.NewToolResultText(fmt.Sprintf("Service %s deployed. CashPilot answered: %s", slug, resp)), nil
+		return mcp.NewToolResultText(fmt.Sprintf("Service %s deployed. CashPilotClub answered: %s", slug, resp)), nil
 	}
 
 	return tool, handler
@@ -147,7 +147,7 @@ func needsApproval(slug string, err error) (string, bool) {
 		if copies := describeCopies(apiErr.Containers); copies != "" {
 			b.WriteString(": " + copies)
 		}
-		b.WriteString(". This deploy replaces those containers, and CashPilot does that only after the owner agrees. CashPilot has not replaced them. ")
+		b.WriteString(". This deploy replaces those containers, and CashPilotClub does that only after the owner agrees. CashPilotClub has not replaced them. ")
 		if strings.Contains(apiErr.Detail, "last reported") {
 			b.WriteString("This worker is old: the ids are the ones it last reported, so it could replace a different container. Tell the owner this before asking. ")
 		}
@@ -155,18 +155,18 @@ func needsApproval(slug string, err error) (string, bool) {
 			b.WriteString("Ask the owner whether to replace them. If they agree, call deploy_service again with the same arguments and replace_containers set to " +
 				string(confirm) + ". ")
 		} else {
-			b.WriteString("CashPilot did not say which containers, so ask the owner to redeploy " + slug + " from the CashPilot dashboard. ")
+			b.WriteString("CashPilotClub did not say which containers, so ask the owner to redeploy " + slug + " from the CashPilotClub dashboard. ")
 		}
 	case client.CodeDeployTargetChanged:
 		fmt.Fprintf(&b, "A container of %s on this worker is not the one this deploy expected", slug)
 		if id := apiErr.Current; id != "" && id != "none" {
 			b.WriteString(" (now container " + shortID(id) + ")")
 		}
-		b.WriteString(". CashPilot stopped at that container. Copies it reached before it may already run the new settings. Call deploy_service again without replace_containers to see what runs now, then ask the owner again. ")
+		b.WriteString(". CashPilotClub stopped at that container. Copies it reached before it may already run the new settings. Call deploy_service again without replace_containers to see what runs now, then ask the owner again. ")
 	default:
 		return "", false
 	}
-	b.WriteString("CashPilot answered: " + apiErr.Detail)
+	b.WriteString("CashPilotClub answered: " + apiErr.Detail)
 	return b.String(), true
 }
 

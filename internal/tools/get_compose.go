@@ -15,7 +15,7 @@ var arches = []string{"amd64", "arm64", "arm"}
 func NewGetCompose(c *client.Client) (mcp.Tool, server.ToolHandlerFunc) {
 	tool := mcp.NewTool("get_compose",
 		append([]mcp.ToolOption{
-			mcp.WithDescription("A docker-compose.yml (YAML text) that runs one catalog service outside CashPilot, with placeholders for its credentials. " +
+			mcp.WithDescription("A docker-compose.yml (YAML text) that runs one catalog service outside CashPilotClub, with placeholders for its credentials. " +
 				"Nothing is deployed; use deploy_service for that."),
 			slugParam("Service to export."),
 			mcp.WithString("arch",

@@ -22,7 +22,7 @@ networks:
     external: true
 ```
 
-The server reaches CashPilot by its container name, `cashpilot-ui`, on the network of CashPilot's compose file. Compose puts the project name in front of that network's name. The project name is the folder that holds CashPilot's `docker-compose.yml`, so `cashpilot_cashpilot_owned` is right when that folder is `cashpilot`. Run `docker network ls` to see the real name and put it in `name:`.
+The server reaches CashPilotClub by its container name, `cashpilot-ui`, on the network of CashPilotClub's compose file. Compose puts the project name in front of that network's name. The project name is the folder that holds CashPilotClub's `docker-compose.yml`, so `cashpilot_cashpilot_owned` is right when that folder is `cashpilot`. Run `docker network ls` to see the real name and put it in `name:`.
 
 Inside a container the server has to listen on `0.0.0.0` for the published port to reach it, and on any non-loopback address it refuses to start without `MCP_AUTH_TOKEN`. Clients connect to `http://127.0.0.1:8081/mcp` with `Authorization: Bearer <token>`. The image runs as an unprivileged user (65532).
 
