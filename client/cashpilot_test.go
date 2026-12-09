@@ -135,7 +135,7 @@ func TestDo_returns_error_on_4xx_status(t *testing.T) {
 	if err == nil {
 		t.Fatal("expected error for 404 status")
 	}
-	if !strings.Contains(err.Error(), "CashPilot answered 404") {
+	if !strings.Contains(err.Error(), "CashPilotClub answered 404") {
 		t.Errorf("error = %q, want it to contain status code", err.Error())
 	}
 }
@@ -148,7 +148,7 @@ func TestDo_returns_error_on_5xx_status(t *testing.T) {
 	if err == nil {
 		t.Fatal("expected error for 500 status")
 	}
-	if !strings.Contains(err.Error(), "CashPilot answered 500") {
+	if !strings.Contains(err.Error(), "CashPilotClub answered 500") {
 		t.Errorf("error = %q, want it to contain status code", err.Error())
 	}
 }
@@ -275,7 +275,7 @@ func TestDo_reads_message_and_code_of_a_deploy_target_changed_detail(t *testing.
 	if apiErr.Code != CodeDeployTargetChanged || apiErr.Containers != nil || apiErr.Current != "0123456789abcdef" {
 		t.Errorf("Code = %q, Containers = %v, Current = %q", apiErr.Code, apiErr.Containers, apiErr.Current)
 	}
-	want := "CashPilot answered 409: The container changed or needs approval. Review it and use Redeploy. (deploy_target_changed)"
+	want := "CashPilotClub answered 409: The container changed or needs approval. Review it and use Redeploy. (deploy_target_changed)"
 	if err.Error() != want {
 		t.Errorf("error = %q, want %q", err.Error(), want)
 	}

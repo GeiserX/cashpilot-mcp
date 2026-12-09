@@ -2,7 +2,7 @@
 
 ## Tools
 
-Read tools change nothing. `CASHPILOT_READ_ONLY=true` registers only the five the read-only key allows: `get_earnings_summary`, `get_earnings_breakdown`, `list_deployed_services`, `get_fleet_summary` and `get_health_scores`. CashPilot refuses that key everywhere else. Tools that return records or lists send them as `structuredContent` (with an `outputSchema`) and as JSON text.
+Read tools change nothing. `CASHPILOT_READ_ONLY=true` registers only the five the read-only key allows: `get_earnings_summary`, `get_earnings_breakdown`, `list_deployed_services`, `get_fleet_summary` and `get_health_scores`. CashPilotClub refuses that key everywhere else. Tools that return records or lists send them as `structuredContent` (with an `outputSchema`) and as JSON text.
 
 | Tool | Parameters | Notes |
 |------|------------|-------|
@@ -23,19 +23,19 @@ Read tools change nothing. `CASHPILOT_READ_ONLY=true` registers only the five th
 | `deploy_service` | `slug`, `env` (object of strings), `hostname`, `instances` 1-10, `worker_id`, `replace_containers` | Deploys; can take minutes while the image is pulled. See [Redeploy a running service](#redeploy-a-running-service) |
 | `remove_service` | `slug`, `worker_id` | Deletes the containers and keeps the volumes |
 
-`worker_id` is needed whenever more than one worker is online; CashPilot picks the worker itself when only one is. Each mutating call is logged to stderr (tool, slug, worker, instance; never env values).
+`worker_id` is needed whenever more than one worker is online; CashPilotClub picks the worker itself when only one is. Each mutating call is logged to stderr (tool, slug, worker, instance; never env values).
 
 ## Redeploy a running service
 
-A redeploy, or a new number of instances for a running service, replaces its containers. CashPilot 3.0 and later do that only after the owner agrees:
+A redeploy, or a new number of instances for a running service, replaces its containers. CashPilotClub 3.0 and later do that only after the owner agrees:
 
-1. The agent calls `deploy_service`. CashPilot replaces nothing and lists the containers it would replace. The answer gives the `replace_containers` value to send back, for example `{"1":"0123456789abcdef..."}`.
+1. The agent calls `deploy_service`. CashPilotClub replaces nothing and lists the containers it would replace. The answer gives the `replace_containers` value to send back, for example `{"1":"0123456789abcdef..."}`.
 2. The agent shows that list to the owner and asks.
 3. If the owner agrees, the agent calls `deploy_service` again with the same arguments plus that `replace_containers`. A 3.0 worker replaces exactly those containers.
 
 A worker older than 3.0 cannot check the IDs. For such a worker, the list holds the containers it last reported, so it could replace a different one. The answer from `deploy_service` says so, and the agent must tell the owner before asking.
 
-If a container changed between the two calls, CashPilot stops at that container. Copies it reached before it may already run the new settings. The agent then starts again at step 1. A service that does not run yet deploys on the first call. CashPilot before 3.0 redeploys on the first call.
+If a container changed between the two calls, CashPilotClub stops at that container. Copies it reached before it may already run the new settings. The agent then starts again at step 1. A service that does not run yet deploys on the first call. CashPilotClub before 3.0 redeploys on the first call.
 
 ## Resources
 

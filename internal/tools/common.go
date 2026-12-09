@@ -90,7 +90,7 @@ func slugParam(what string) mcp.ToolOption {
 func workerParam() mcp.ToolOption {
 	return mcp.WithInteger("worker_id",
 		mcp.Min(1),
-		mcp.Description("Worker (server) to act on, from list_workers. Required when more than one worker is online; with a single online worker CashPilot picks it."),
+		mcp.Description("Worker (server) to act on, from list_workers. Required when more than one worker is online; with a single online worker CashPilotClub picks it."),
 	)
 }
 
@@ -150,7 +150,7 @@ func listSchema(field, kind, desc string) mcp.ToolOption {
 func structured(raw []byte, field, summary string) *mcp.CallToolResult {
 	var v any
 	if err := json.Unmarshal(raw, &v); err != nil {
-		return mcp.NewToolResultError("CashPilot returned a response that is not JSON")
+		return mcp.NewToolResultError("CashPilotClub returned a response that is not JSON")
 	}
 	return mcp.NewToolResultStructured(map[string]any{field: v}, summary+"\n"+string(raw))
 }

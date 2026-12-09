@@ -873,7 +873,7 @@ func TestDeployService_runs_the_3_0_replace_confirmation(t *testing.T) {
 	text := first.Content[0].(mcp.TextContent).Text
 	for _, want := range []string{
 		"honeygain already runs on this worker: instance 1 (container fedcba987654), instance 2 (container 0123456789ab), proxied copy 3 (container abcdef012345).",
-		"CashPilot has not replaced them.",
+		"CashPilotClub has not replaced them.",
 		"Ask the owner",
 		`replace_containers set to {"1":"fedcba9876543210","2":"0123456789abcdef","4":"none","p3":"abcdef0123456789"}`,
 	} {
@@ -886,7 +886,7 @@ func TestDeployService_runs_the_3_0_replace_confirmation(t *testing.T) {
 	}
 	b := (*bodies)[0]
 	if b["replace_existing"] != true || b["expected_containers"] != nil {
-		t.Errorf("first call must ask CashPilot for the targets: %v", b)
+		t.Errorf("first call must ask CashPilotClub for the targets: %v", b)
 	}
 
 	// Second call, after the owner agreed: the map goes back unchanged.
@@ -957,7 +957,7 @@ func TestDeployService_target_changed_asks_for_a_fresh_look(t *testing.T) {
 	text := result.Content[0].(mcp.TextContent).Text
 	for _, want := range []string{
 		"now container 0123456789ab",
-		"CashPilot stopped at that container. Copies it reached before it may already run the new settings.",
+		"CashPilotClub stopped at that container. Copies it reached before it may already run the new settings.",
 		"Call deploy_service again without replace_containers",
 	} {
 		if !result.IsError || !strings.Contains(text, want) {
@@ -999,11 +999,11 @@ func TestDeployService_passes_other_conflicts_through(t *testing.T) {
 	}{
 		{"409 with a plain detail", 409,
 			`{"detail":"A container already exists. Update the worker so CashPilot can identify it before replacing it."}`,
-			"CashPilot answered 409: A container already exists. Update the worker so CashPilot can identify it before replacing it."},
+			"CashPilotClub answered 409: A container already exists. Update the worker so CashPilot can identify it before replacing it."},
 		// Only a 409 carries the confirmation; the same code on another status passes through.
 		{"400 with a refusal code", 400,
 			`{"detail":{"error":"deploy_target_changed","message":"refused","current_container":"0123456789abcdef"}}`,
-			"CashPilot answered 400: refused (deploy_target_changed)"},
+			"CashPilotClub answered 400: refused (deploy_target_changed)"},
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
@@ -1034,7 +1034,7 @@ func TestDeployService_description_states_the_3_0_confirmation(t *testing.T) {
 			t.Errorf("description says %q: %s", bad, tool.Description)
 		}
 	}
-	for _, want := range []string{"CashPilot 3.0", "only after the owner agrees", "replace_containers"} {
+	for _, want := range []string{"CashPilotClub 3.0", "only after the owner agrees", "replace_containers"} {
 		if !strings.Contains(tool.Description, want) {
 			t.Errorf("description lacks %q: %s", want, tool.Description)
 		}

@@ -14,9 +14,11 @@
 
 <p align="center"><strong>Every earner, every box, one view, for your AI agent.</strong><br><a href="https://cashpilot.club">cashpilot.club</a> · <a href="https://x.com/CashPilotClub">@CashPilotClub on X</a></p>
 
-A small bridge that exposes any CashPilot instance as an MCP server. CashPilot is the self-hosted dashboard for bandwidth sharing, DePIN, mining, GPU compute and storage earners. With this server, an AI agent can read your earnings and the health of every box, and start, stop or deploy earners on any worker.
+A small bridge that exposes any CashPilotClub instance as an MCP server. CashPilotClub is the self-hosted dashboard for bandwidth sharing, DePIN, mining, GPU compute and storage earners. With this server, an AI agent can read your earnings and the health of every box, and start, stop or deploy earners on any worker.
 
-It talks to your own [CashPilot](https://github.com/GeiserX/CashPilot) instance with its API key, over stdio or Streamable HTTP.
+It talks to your own [CashPilotClub](https://github.com/GeiserX/CashPilot) instance with its API key, over stdio or Streamable HTTP.
+
+CashPilot is now CashPilotClub. Only the name changed: the npm package, the `cashpilot-mcp` command, the MCP registry name, the Docker image and the `CASHPILOT_*` variables keep their names.
 
 Speaks MCP 2026-07-28 and every earlier revision down to 2024-11-05 from the same binary: current clients that still use the `initialize` handshake (Claude Code, Claude Desktop, Cursor, VS Code) and 2026-07-28 clients (`server/discover`, stateless requests) both work.
 
@@ -31,7 +33,7 @@ Speaks MCP 2026-07-28 and every earlier revision down to 2024-11-05 from the sam
 
 ## Install
 
-Every snippet runs the npm package over stdio. Use the admin key (`CASHPILOT_ADMIN_API_KEY`) for full control. Or use the read-only key (`CASHPILOT_READONLY_API_KEY`) with `CASHPILOT_READ_ONLY=true`: CashPilot lets that key read only the earnings summary and breakdown, the deployed services, the fleet summary and the health scores. Never the fleet key.
+Every snippet runs the npm package over stdio. Use the admin key (`CASHPILOT_ADMIN_API_KEY`) for full control. Or use the read-only key (`CASHPILOT_READONLY_API_KEY`) with `CASHPILOT_READ_ONLY=true`: CashPilotClub lets that key read only the earnings summary and breakdown, the deployed services, the fleet summary and the health scores. Never the fleet key.
 
 **Claude Code**
 
@@ -61,7 +63,7 @@ claude mcp add --transport stdio cashpilot --env CASHPILOT_URL=http://localhost:
 ```json
 {
   "inputs": [
-    { "id": "cashpilot-key", "type": "promptString", "description": "CashPilot API key", "password": true }
+    { "id": "cashpilot-key", "type": "promptString", "description": "CashPilotClub API key", "password": true }
   ],
   "servers": {
     "cashpilot": {
@@ -104,7 +106,7 @@ Docker, the HTTP server and local builds are in [Getting started](https://github
 | `trigger_collection` | Collect earnings now, in the background | yes |
 | `start_service` / `restart_service` | Start or restart a container | yes |
 | `stop_service` | Stop a container; it stops earning | yes, destructive |
-| `deploy_service` | Deploy with env, hostname, instances; on CashPilot 3.0+ a redeploy runs only after the owner agrees (`replace_containers`) | yes, destructive |
+| `deploy_service` | Deploy with env, hostname, instances; on CashPilotClub 3.0+ a redeploy runs only after the owner agrees (`replace_containers`) | yes, destructive |
 | `remove_service` | Remove a deployment; volumes are kept | yes, destructive |
 
 With more than one worker online, service tools need `worker_id` (from `list_workers`). Resources and details are in [Usage](https://github.com/GeiserX/cashpilot-mcp/blob/main/docs/usage.md).
@@ -119,17 +121,19 @@ With more than one worker online, service tools need `worker_id` (from `list_wor
 
 ## Related projects
 
-[CashPilot](https://github.com/GeiserX/CashPilot), the self-hosted dashboard for every earner and every box that this server talks to.
+[CashPilotClub](https://github.com/GeiserX/CashPilot), the self-hosted dashboard for every earner and every box that this server talks to.
+
+Questions and ideas: [GitHub Discussions](https://github.com/GeiserX/CashPilot/discussions) or the [Discord server](https://discord.gg/UzsZYAh2yk).
 
 ## Useful tools & discounts
 
-If you are growing the fleet that CashPilot runs, these tools and discounts pair well with cashpilot-mcp:
+If you are growing the fleet that CashPilotClub runs, these tools and discounts pair well with cashpilot-mcp:
 
-- **[Seeed Studio](https://www.seeedstudio.com/?ref=z9chjIn)** — single-board computers and reComputer mini PCs to run more CashPilot workers at home.
-- **[FreshMiners](https://freshminers.com/?ref=35)** — miners and homelab hardware shipped from the EU, for more devices earning in CashPilot.
-- **[CoinTracking](https://cointracking.info?ref=G962413)** — crypto tax reports and portfolio tracking for what your CashPilot services pay out; **10% off** paid plans with code `G962413`.
+- **[Seeed Studio](https://www.seeedstudio.com/?ref=z9chjIn)** — single-board computers and reComputer mini PCs to run more CashPilotClub workers at home.
+- **[FreshMiners](https://freshminers.com/?ref=35)** — miners and homelab hardware shipped from the EU, for more devices earning in CashPilotClub.
+- **[CoinTracking](https://cointracking.info?ref=G962413)** — crypto tax reports and portfolio tracking for what your CashPilotClub services pay out; **10% off** paid plans with code `G962413`.
 - **[CoinLedger](https://coinledger.io?fpr=yzipn7)** — crypto tax reports built from your wallet and exchange history; **10% off** with code `CRYPTOTAX10`.
-- **[Better Stack](https://betterstack.com/?ref=b-kcns)** — uptime monitoring and alerts for your CashPilot dashboard and workers.
+- **[Better Stack](https://betterstack.com/?ref=b-kcns)** — uptime monitoring and alerts for your CashPilotClub dashboard and workers.
 - More tools and discounts across GeiserX projects: **[geiserx.github.io/referrals](https://geiserx.github.io/referrals/)**.
 
 <sub>Some links above may be affiliate links — if you use them, the author may earn a small commission at no extra cost to you, which helps keep this project maintained. Direct support: [GitHub Sponsors](https://github.com/sponsors/geiserx) · [Buy Me a Coffee](https://www.buymeacoffee.com/geiser).</sub>

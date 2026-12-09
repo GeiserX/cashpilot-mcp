@@ -14,7 +14,7 @@ import (
 )
 
 func main() {
-	log.Printf("CashPilot MCP %s starting…", version.String())
+	log.Printf("CashPilotClub MCP %s starting…", version.String())
 
 	cfg := config.LoadCashPilotConfig()
 	cp := client.NewClient(cfg.BaseURL, cfg.APIKey)
@@ -24,7 +24,7 @@ func main() {
 	}
 
 	if strings.ToLower(os.Getenv("TRANSPORT")) == "stdio" {
-		log.Println("CashPilot MCP bridge running on stdio")
+		log.Println("CashPilotClub MCP bridge running on stdio")
 		if err := server.NewStdioServer(s).Listen(context.Background(), os.Stdin, os.Stdout); err != nil {
 			log.Fatalf("stdio server error: %v", err)
 		}
@@ -50,7 +50,7 @@ func main() {
 	if token != "" {
 		auth = " (auth enabled)"
 	}
-	log.Printf("CashPilot MCP bridge listening on %s/mcp%s", addr, auth)
+	log.Printf("CashPilotClub MCP bridge listening on %s/mcp%s", addr, auth)
 	if err := app.NewHTTPServer(addr, h).ListenAndServe(); err != nil {
 		log.Fatalf("server error: %v", err)
 	}

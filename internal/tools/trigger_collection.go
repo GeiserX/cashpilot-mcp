@@ -13,7 +13,7 @@ import (
 func NewTriggerCollection(c *client.Client) (mcp.Tool, server.ToolHandlerFunc) {
 	tool := mcp.NewTool("trigger_collection",
 		append([]mcp.ToolOption{
-			mcp.WithDescription("Start an earnings collection now: CashPilot asks every provider for the current balances. " +
+			mcp.WithDescription("Start an earnings collection now: CashPilotClub asks every provider for the current balances. " +
 				"It runs in the background and returns at once; read get_earnings_summary or get_collector_alerts a minute later."),
 		}, hints("Collect earnings now", false, false, true, true)...)...,
 	)
@@ -23,7 +23,7 @@ func NewTriggerCollection(c *client.Client) (mcp.Tool, server.ToolHandlerFunc) {
 		if err != nil {
 			return mcp.NewToolResultError(err.Error()), nil
 		}
-		return mcp.NewToolResultText(fmt.Sprintf("Collection started in the background. CashPilot answered: %s", resp)), nil
+		return mcp.NewToolResultText(fmt.Sprintf("Collection started in the background. CashPilotClub answered: %s", resp)), nil
 	}
 
 	return tool, handler

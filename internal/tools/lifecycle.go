@@ -36,7 +36,7 @@ func (l lifecycleTool) build(c *client.Client) (mcp.Tool, server.ToolHandlerFunc
 		if err != nil {
 			return mcp.NewToolResultError(err.Error()), nil
 		}
-		return mcp.NewToolResultText(fmt.Sprintf("Service %s: %s requested. CashPilot answered: %s", slug, l.verb, resp)), nil
+		return mcp.NewToolResultText(fmt.Sprintf("Service %s: %s requested. CashPilotClub answered: %s", slug, l.verb, resp)), nil
 	}
 	return tool, handler
 }
