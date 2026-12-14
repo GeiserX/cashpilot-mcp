@@ -17,6 +17,7 @@ func main() {
 	log.Printf("CashPilotClub MCP %s starting…", version.String())
 
 	cfg := config.LoadCashPilotConfig()
+	logAPIKeySource(cfg)
 	cp := client.NewClient(cfg.BaseURL, cfg.APIKey)
 	s := app.NewServer(cp, app.Options{ReadOnly: cfg.ReadOnly})
 	if cfg.ReadOnly {
@@ -54,6 +55,15 @@ func main() {
 	if err := app.NewHTTPServer(addr, h).ListenAndServe(); err != nil {
 		log.Fatalf("server error: %v", err)
 	}
+}
+
+func logAPIKeySource(cfg config.CashPilotConfig) {
+	// Log the variable name only, never any key value.
+	if cfg.APIKeySource != "" {
+		log.Printf("using CashPilot API key from %s", cfg.APIKeySource)
+		return
+	}
+	log.Println("no CashPilot API key configured (set CASHPILOT_ADMIN_API_KEY or CASHPILOT_READONLY_API_KEY)")
 }
 
 func splitList(v string) []string {

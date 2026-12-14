@@ -92,14 +92,14 @@ func TestLoadCashPilotConfig_ReadOnly(t *testing.T) {
 
 func TestLoadCashPilotConfig_KeyPrecedenceTable(t *testing.T) {
 	tests := []struct {
-		name           string
-		admin          string
-		readonly       string
-		legacy         string
-		readOnlyEnv    string
-		wantKey        string
-		wantSource     string
-		wantReadOnly   bool
+		name            string
+		admin           string
+		readonly        string
+		legacy          string
+		readOnlyEnv     string
+		wantKey         string
+		wantSource      string
+		wantReadOnly    bool
 		wantLogMentions string
 	}{
 		{
@@ -189,6 +189,14 @@ func TestLoadCashPilotConfig_KeyPrecedenceTable(t *testing.T) {
 			wantSource:      "CASHPILOT_READONLY_API_KEY",
 			wantReadOnly:    true,
 			wantLogMentions: "CASHPILOT_READONLY_API_KEY",
+		},
+		{
+			name:         "whitespace-only admin key falls through to trimmed readonly key",
+			admin:        "   \t\n  ",
+			readonly:     "  ro-trimmed-val  ",
+			wantKey:      "ro-trimmed-val",
+			wantSource:   "CASHPILOT_READONLY_API_KEY",
+			wantReadOnly: true,
 		},
 	}
 

@@ -25,9 +25,9 @@ type CashPilotConfig struct {
 
 func LoadCashPilotConfig() CashPilotConfig {
 	readOnlyFlag := isTrue(os.Getenv("CASHPILOT_READ_ONLY"))
-	adminKey := os.Getenv("CASHPILOT_ADMIN_API_KEY")
-	readonlyKey := os.Getenv("CASHPILOT_READONLY_API_KEY")
-	legacyKey := os.Getenv("CASHPILOT_API_KEY")
+	adminKey := strings.TrimSpace(os.Getenv("CASHPILOT_ADMIN_API_KEY"))
+	readonlyKey := strings.TrimSpace(os.Getenv("CASHPILOT_READONLY_API_KEY"))
+	legacyKey := strings.TrimSpace(os.Getenv("CASHPILOT_API_KEY"))
 
 	var apiKey, source string
 	if readOnlyFlag {
