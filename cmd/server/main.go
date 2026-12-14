@@ -17,7 +17,7 @@ func main() {
 	log.Printf("CashPilotClub MCP %s starting…", version.String())
 
 	cfg := config.LoadCashPilotConfig()
-	logAPIKeySource(cfg)
+	logAPIKeyKind(cfg.APIKeyKind)
 	cp := client.NewClient(cfg.BaseURL, cfg.APIKey)
 	s := app.NewServer(cp, app.Options{ReadOnly: cfg.ReadOnly})
 	if cfg.ReadOnly {
@@ -57,13 +57,17 @@ func main() {
 	}
 }
 
-func logAPIKeySource(cfg config.CashPilotConfig) {
-	// Log the variable name only, never any key value.
-	if cfg.APIKeySource != "" {
-		log.Printf("using CashPilot API key from %s", cfg.APIKeySource)
-		return
+func logAPIKeyKind(kind config.KeyKind) {
+	switch kind {
+	case config.KeyKindAdmin:
+		log.Println("using admin key")
+	case config.KeyKindReadOnly:
+		log.Println("using read-only key")
+	case config.KeyKindLegacy:
+		log.Println("using legacy key")
+	default:
+		log.Println("using no key")
 	}
-	log.Println("no CashPilot API key configured (set CASHPILOT_ADMIN_API_KEY or CASHPILOT_READONLY_API_KEY)")
 }
 
 func splitList(v string) []string {

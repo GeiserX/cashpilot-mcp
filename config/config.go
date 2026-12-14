@@ -14,10 +14,22 @@ func init() {
 	}
 }
 
+// KeyKind identifies which API key tier was selected without carrying any
+// environment variable name or value into logs.
+type KeyKind int
+
+const (
+	KeyKindNone KeyKind = iota
+	KeyKindAdmin
+	KeyKindReadOnly
+	KeyKindLegacy
+)
+
 type CashPilotConfig struct {
 	BaseURL      string
 	APIKey       string
 	APIKeySource string
+	APIKeyKind   KeyKind
 	// ReadOnly registers only what the read-only key may read (CASHPILOT_READ_ONLY
 	// or automatically when CASHPILOT_READONLY_API_KEY is selected).
 	ReadOnly bool
@@ -30,38 +42,44 @@ func LoadCashPilotConfig() CashPilotConfig {
 	legacyKey := strings.TrimSpace(os.Getenv("CASHPILOT_API_KEY"))
 
 	var apiKey, source string
+	kind := KeyKindNone
 	if readOnlyFlag {
 		switch {
 		case readonlyKey != "":
-			apiKey, source = readonlyKey, "CASHPILOT_READONLY_API_KEY"
+			apiKey, source, kind = readonlyKey, "CASHPILOT_READONLY_API_KEY", KeyKindReadOnly
 		case adminKey != "":
-			apiKey, source = adminKey, "CASHPILOT_ADMIN_API_KEY"
+			apiKey, source, kind = adminKey, "CASHPILOT_ADMIN_API_KEY", KeyKindAdmin
 		case legacyKey != "":
-			apiKey, source = legacyKey, "CASHPILOT_API_KEY"
+			apiKey, source, kind = legacyKey, "CASHPILOT_API_KEY", KeyKindLegacy
 		}
 	} else {
 		switch {
 		case adminKey != "":
-			apiKey, source = adminKey, "CASHPILOT_ADMIN_API_KEY"
+			apiKey, source, kind = adminKey, "CASHPILOT_ADMIN_API_KEY", KeyKindAdmin
 		case readonlyKey != "":
-			apiKey, source = readonlyKey, "CASHPILOT_READONLY_API_KEY"
+			apiKey, source, kind = readonlyKey, "CASHPILOT_READONLY_API_KEY", KeyKindReadOnly
 		case legacyKey != "":
-			apiKey, source = legacyKey, "CASHPILOT_API_KEY"
+			apiKey, source, kind = legacyKey, "CASHPILOT_API_KEY", KeyKindLegacy
 		}
 	}
 
 	if adminKey != "" && readonlyKey != "" {
-		// Log the variable name only, never any key value.
-		log.Printf("both CASHPILOT_ADMIN_API_KEY and CASHPILOT_READONLY_API_KEY are set; using %s", source)
+		switch kind {
+		case KeyKindAdmin:
+			log.Println("both admin and read-only keys are set; using admin key")
+		case KeyKindReadOnly:
+			log.Println("both admin and read-only keys are set; using read-only key")
+		}
 	}
 
-	readOnly := readOnlyFlag || source == "CASHPILOT_READONLY_API_KEY"
+	readOnly := readOnlyFlag || kind == KeyKindReadOnly
 
 	return CashPilotConfig{
 		// The MCP HTTP listener uses :8081, so it never collides with CashPilot's :8080.
 		BaseURL:      getEnv("CASHPILOT_URL", "http://localhost:8080"),
 		APIKey:       apiKey,
 		APIKeySource: source,
+		APIKeyKind:   kind,
 		ReadOnly:     readOnly,
 	}
 }

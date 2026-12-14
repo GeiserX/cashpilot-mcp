@@ -9,36 +9,31 @@ import (
 	"github.com/geiserx/cashpilot-mcp/config"
 )
 
-func TestLogAPIKeySource_LogsVarNameNeverValue(t *testing.T) {
-	var buf bytes.Buffer
-	origOut := log.Writer()
-	log.SetOutput(&buf)
-	defer log.SetOutput(origOut)
-
-	logAPIKeySource(config.CashPilotConfig{
-		APIKey:       "super-secret-token-value",
-		APIKeySource: "CASHPILOT_ADMIN_API_KEY",
-	})
-
-	logged := buf.String()
-	if !strings.Contains(logged, "CASHPILOT_ADMIN_API_KEY") {
-		t.Errorf("startup log %q must mention APIKeySource var name", logged)
+func TestLogAPIKeyKind_FixedLiterals(t *testing.T) {
+	tests := []struct {
+		name string
+		kind config.KeyKind
+		want string
+	}{
+		{name: "admin", kind: config.KeyKindAdmin, want: "admin key"},
+		{name: "read-only", kind: config.KeyKindReadOnly, want: "read-only key"},
+		{name: "legacy", kind: config.KeyKindLegacy, want: "legacy key"},
+		{name: "none", kind: config.KeyKindNone, want: "no key"},
 	}
-	if strings.Contains(logged, "super-secret-token-value") {
-		t.Errorf("startup log %q leaked secret value", logged)
-	}
-}
 
-func TestLogAPIKeySource_NoKeyConfigured(t *testing.T) {
-	var buf bytes.Buffer
-	origOut := log.Writer()
-	log.SetOutput(&buf)
-	defer log.SetOutput(origOut)
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			var buf bytes.Buffer
+			origOut := log.Writer()
+			log.SetOutput(&buf)
+			defer log.SetOutput(origOut)
 
-	logAPIKeySource(config.CashPilotConfig{})
+			logAPIKeyKind(tc.kind)
 
-	logged := buf.String()
-	if !strings.Contains(logged, "no CashPilot API key") {
-		t.Errorf("startup log %q should note no API key configured", logged)
+			logged := buf.String()
+			if !strings.Contains(logged, tc.want) {
+				t.Errorf("startup log %q does not contain %q", logged, tc.want)
+			}
+		})
 	}
 }

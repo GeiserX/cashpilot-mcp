@@ -177,7 +177,7 @@ func TestLoadCashPilotConfig_KeyPrecedenceTable(t *testing.T) {
 			wantKey:         "secret-admin-sentinel",
 			wantSource:      "CASHPILOT_ADMIN_API_KEY",
 			wantReadOnly:    false,
-			wantLogMentions: "CASHPILOT_ADMIN_API_KEY",
+			wantLogMentions: "admin key",
 		},
 		{
 			name:            "admin and readonly with READ_ONLY=true picks readonly",
@@ -188,7 +188,7 @@ func TestLoadCashPilotConfig_KeyPrecedenceTable(t *testing.T) {
 			wantKey:         "secret-ro-sentinel",
 			wantSource:      "CASHPILOT_READONLY_API_KEY",
 			wantReadOnly:    true,
-			wantLogMentions: "CASHPILOT_READONLY_API_KEY",
+			wantLogMentions: "read-only key",
 		},
 		{
 			name:         "whitespace-only admin key falls through to trimmed readonly key",
