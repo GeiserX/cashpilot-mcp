@@ -198,6 +198,20 @@ func TestLoadCashPilotConfig_KeyPrecedenceTable(t *testing.T) {
 			wantSource:   "CASHPILOT_READONLY_API_KEY",
 			wantReadOnly: true,
 		},
+		{
+			name:         "legacy key is trimmed",
+			legacy:       "  legacy-trimmed-val  ",
+			wantKey:      "legacy-trimmed-val",
+			wantSource:   "CASHPILOT_API_KEY",
+			wantReadOnly: false,
+		},
+		{
+			name:         "whitespace-only legacy key is treated as unset",
+			legacy:       "  \t\n ",
+			wantKey:      "",
+			wantSource:   "",
+			wantReadOnly: false,
+		},
 	}
 
 	for _, tc := range tests {

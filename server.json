@@ -38,7 +38,7 @@
         {
           "name": "CASHPILOT_ADMIN_API_KEY",
           "description": "CashPilotClub admin API key for full control (or leave empty and set CASHPILOT_READONLY_API_KEY for read-only access). Never the fleet key.",
-          "isRequired": true,
+          "isRequired": false,
           "format": "string",
           "isSecret": true
         },
@@ -101,7 +101,7 @@
         {
           "name": "CASHPILOT_ADMIN_API_KEY",
           "description": "CashPilotClub admin API key for full control (or leave empty and set CASHPILOT_READONLY_API_KEY for read-only access). Never the fleet key.",
-          "isRequired": true,
+          "isRequired": false,
           "format": "string",
           "isSecret": true
         },
