@@ -2,9 +2,11 @@
 
 | Variable              | Default                 | Description |
 |-----------------------|-------------------------|-------------|
-| `CASHPILOT_URL`       | `http://localhost:8080` | CashPilotClub instance URL (without trailing /) |
-| `CASHPILOT_API_KEY`   | _(required)_            | CashPilotClub API key. The admin key (`CASHPILOT_ADMIN_API_KEY`) allows every tool. The read-only key (`CASHPILOT_READONLY_API_KEY`) allows five tools: `get_earnings_summary`, `get_earnings_breakdown`, `list_deployed_services`, `get_fleet_summary` and `get_health_scores`. Pair it with `CASHPILOT_READ_ONLY=true`. Never the fleet key. |
-| `CASHPILOT_READ_ONLY` | `false`                 | `true` (or `1`) registers only the five tools and five resources the read-only key allows. Nothing that changes the fleet is registered. |
+| `CASHPILOT_URL` | `http://localhost:8080` | CashPilotClub instance URL (without trailing /) |
+| `CASHPILOT_ADMIN_API_KEY` | _(unset)_ | CashPilotClub admin API key (allows every tool). Never the fleet key. |
+| `CASHPILOT_READONLY_API_KEY` | _(unset)_ | CashPilotClub read-only API key (allows five tools: `get_earnings_summary`, `get_earnings_breakdown`, `list_deployed_services`, `get_fleet_summary` and `get_health_scores`). Selecting this key enables read-only mode automatically. Never the fleet key. |
+| `CASHPILOT_API_KEY` | _(legacy)_ | Legacy alias for `CASHPILOT_ADMIN_API_KEY` / `CASHPILOT_READONLY_API_KEY` (used when neither is set). Pair with `CASHPILOT_READ_ONLY=true` if passing a read-only key. Never the fleet key. |
+| `CASHPILOT_READ_ONLY` | `false` | `true` (or `1`) registers only the five tools and five resources the read-only key allows. Automatically enabled when `CASHPILOT_READONLY_API_KEY` is selected. |
 | `TRANSPORT`           | _(empty = HTTP)_        | `stdio` for stdio. The npm package always uses stdio. |
 | `LISTEN_ADDR`         | `127.0.0.1:8081`        | HTTP listen address. The Docker image sets `0.0.0.0:8081` so a published port reaches it. |
 | `MCP_AUTH_TOKEN`      | _(empty)_               | Bearer token for the HTTP endpoint, sent as `Authorization: Bearer <token>`. **Required** when `LISTEN_ADDR` is not loopback. |

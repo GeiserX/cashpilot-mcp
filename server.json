@@ -36,9 +36,23 @@
           "isSecret": false
         },
         {
+          "name": "CASHPILOT_ADMIN_API_KEY",
+          "description": "CashPilotClub admin API key for full control. Never the fleet key.",
+          "isRequired": false,
+          "format": "string",
+          "isSecret": true
+        },
+        {
+          "name": "CASHPILOT_READONLY_API_KEY",
+          "description": "CashPilotClub read-only API key (enables read-only mode automatically for the five read tools). Never the fleet key.",
+          "isRequired": false,
+          "format": "string",
+          "isSecret": true
+        },
+        {
           "name": "CASHPILOT_API_KEY",
-          "description": "CashPilotClub API key: the admin key (CASHPILOT_ADMIN_API_KEY) for full control, or the read-only key (CASHPILOT_READONLY_API_KEY) together with CASHPILOT_READ_ONLY=1. Not the fleet key.",
-          "isRequired": true,
+          "description": "Legacy alias for CASHPILOT_ADMIN_API_KEY or CASHPILOT_READONLY_API_KEY (used when neither is set). Never the fleet key.",
+          "isRequired": false,
           "format": "string",
           "isSecret": true
         },
@@ -85,9 +99,23 @@
           "isSecret": false
         },
         {
+          "name": "CASHPILOT_ADMIN_API_KEY",
+          "description": "CashPilotClub admin API key for full control. Never the fleet key.",
+          "isRequired": false,
+          "format": "string",
+          "isSecret": true
+        },
+        {
+          "name": "CASHPILOT_READONLY_API_KEY",
+          "description": "CashPilotClub read-only API key (enables read-only mode automatically for the five read tools). Never the fleet key.",
+          "isRequired": false,
+          "format": "string",
+          "isSecret": true
+        },
+        {
           "name": "CASHPILOT_API_KEY",
-          "description": "CashPilotClub API key: the admin key (CASHPILOT_ADMIN_API_KEY) for full control, or the read-only key (CASHPILOT_READONLY_API_KEY) together with CASHPILOT_READ_ONLY=1. Not the fleet key.",
-          "isRequired": true,
+          "description": "Legacy alias for CASHPILOT_ADMIN_API_KEY or CASHPILOT_READONLY_API_KEY (used when neither is set). Never the fleet key.",
+          "isRequired": false,
           "format": "string",
           "isSecret": true
         },

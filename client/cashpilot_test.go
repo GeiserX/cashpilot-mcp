@@ -789,3 +789,13 @@ func TestRemoveService_returns_error_when_url_is_invalid(t *testing.T) {
 		t.Fatal("expected error for invalid URL in RemoveService")
 	}
 }
+
+func TestAPIError_UnauthorizedNamesAdminAndReadOnlyKeys(t *testing.T) {
+	err := &APIError{Status: http.StatusUnauthorized, Detail: "Invalid key"}
+	msg := err.Error()
+	for _, want := range []string{"CASHPILOT_ADMIN_API_KEY", "CASHPILOT_READONLY_API_KEY", "CASHPILOT_API_KEY"} {
+		if !strings.Contains(msg, want) {
+			t.Errorf("401 error %q missing %q", msg, want)
+		}
+	}
+}
