@@ -17,6 +17,7 @@ func main() {
 	log.Printf("CashPilotClub MCP %s starting…", version.String())
 
 	cfg := config.LoadCashPilotConfig()
+	logAPIKeyKind(cfg.APIKeyKind)
 	cp := client.NewClient(cfg.BaseURL, cfg.APIKey)
 	s := app.NewServer(cp, app.Options{ReadOnly: cfg.ReadOnly})
 	if cfg.ReadOnly {
@@ -53,6 +54,19 @@ func main() {
 	log.Printf("CashPilotClub MCP bridge listening on %s/mcp%s", addr, auth)
 	if err := app.NewHTTPServer(addr, h).ListenAndServe(); err != nil {
 		log.Fatalf("server error: %v", err)
+	}
+}
+
+func logAPIKeyKind(kind config.KeyKind) {
+	switch kind {
+	case config.KeyKindAdmin:
+		log.Println("using admin key")
+	case config.KeyKindReadOnly:
+		log.Println("using read-only key")
+	case config.KeyKindLegacy:
+		log.Println("using legacy key")
+	default:
+		log.Println("using no key")
 	}
 }
 

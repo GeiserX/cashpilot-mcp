@@ -12,7 +12,7 @@ services:
       - LISTEN_ADDR=0.0.0.0:8081
       - MCP_AUTH_TOKEN=<a long random string>
       - CASHPILOT_URL=http://cashpilot-ui:8080
-      - CASHPILOT_API_KEY=<your CASHPILOT_ADMIN_API_KEY>
+      - CASHPILOT_ADMIN_API_KEY=<your CASHPILOT_ADMIN_API_KEY>
     networks:
       - cashpilot
 
@@ -29,7 +29,7 @@ Inside a container the server has to listen on `0.0.0.0` for the published port 
 ## Docker (stdio)
 
 ```sh
-docker run -i --rm --network cashpilot_cashpilot_owned -e TRANSPORT=stdio -e CASHPILOT_URL=http://cashpilot-ui:8080 -e CASHPILOT_API_KEY drumsergio/cashpilot-mcp:v0.4.1
+docker run -i --rm --network cashpilot_cashpilot_owned -e TRANSPORT=stdio -e CASHPILOT_URL=http://cashpilot-ui:8080 -e CASHPILOT_ADMIN_API_KEY drumsergio/cashpilot-mcp:v0.4.1
 ```
 
 `--network` takes the same network name as the Compose file above.
