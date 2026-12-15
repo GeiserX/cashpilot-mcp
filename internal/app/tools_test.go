@@ -391,6 +391,8 @@ func TestTools_read_only_mode_refuses_a_hidden_tool(t *testing.T) {
 
 // A tool that read-only mode hides must say why it is missing, not just
 // "tool not found", so the person knows the server works and what to change.
+// The JSON-RPC code stays the SDK's -32602 for an unknown tool: clients may
+// use it to refresh a stale tool list.
 func TestTools_read_only_mode_names_itself_when_refusing_a_hidden_tool(t *testing.T) {
 	f, cp := newFakeCashPilot(t, map[string]string{"GET /api/workers": `[]`, "POST /api/collect": `{}`})
 	p := newStdioPeer(t, NewServer(cp, Options{ReadOnly: true}))
@@ -402,7 +404,11 @@ func TestTools_read_only_mode_names_itself_when_refusing_a_hidden_tool(t *testin
 		if r.Error == nil {
 			t.Fatalf("%s ran in read-only mode: %s", name, r.Result)
 		}
-		for _, want := range []string{name, "read-only mode", "CASHPILOT_ADMIN_API_KEY"} {
+		if r.Error.Code != -32602 {
+			t.Errorf("%s refusal code = %d, want -32602", name, r.Error.Code)
+		}
+		for _, want := range []string{"tool '" + name + " (", "not found", "unavailable in read-only mode",
+			"only five tools", "unset CASHPILOT_READ_ONLY", "CASHPILOT_ADMIN_API_KEY"} {
 			if !strings.Contains(r.Error.Message, want) {
 				t.Errorf("%s refusal %q does not mention %q", name, r.Error.Message, want)
 			}
@@ -417,8 +423,66 @@ func TestTools_read_only_mode_names_itself_when_refusing_a_hidden_tool(t *testin
 	params["name"] = "no_such_tool"
 	params["arguments"] = map[string]any{}
 	r := p.call(9, "tools/call", params)
-	if r.Error == nil || strings.Contains(r.Error.Message, "read-only") {
-		t.Errorf("unknown tool answered %+v, want a plain not-found error", r.Error)
+	if r.Error == nil {
+		t.Fatalf("unknown tool answered %s, want an error", r.Result)
+	}
+	if r.Error.Code != -32602 || r.Error.Message != "tool 'no_such_tool' not found: tool not found" {
+		t.Errorf("unknown tool answered %d %q, want -32602 and the SDK's plain not-found", r.Error.Code, r.Error.Message)
+	}
+}
+
+// Protocol errors come before any tool lookup: a hidden tool called with an
+// unsupported protocol version gets the SDK's unsupported-version error, the
+// same as in full mode, and no read-only text.
+func TestTools_read_only_mode_keeps_protocol_errors(t *testing.T) {
+	for _, readOnly := range []bool{false, true} {
+		f, cp := newFakeCashPilot(t, map[string]string{"GET /api/workers": `[]`})
+		p := newStdioPeer(t, NewServer(cp, Options{ReadOnly: readOnly}))
+		params := modernMeta()
+		params["_meta"].(map[string]any)["io.modelcontextprotocol/protocolVersion"] = "2099-01-01"
+		params["name"] = "list_workers"
+		params["arguments"] = map[string]any{}
+		r := p.call(1, "tools/call", params)
+		if r.Error == nil || r.Error.Code != -32022 || strings.Contains(r.Error.Message, "read-only") {
+			t.Errorf("readOnly=%v: unsupported version answered %+v / %s, want -32022 without read-only text", readOnly, r.Error, r.Result)
+		}
+		if f.count() != 0 {
+			t.Errorf("readOnly=%v: a request reached CashPilotClub", readOnly)
+		}
+	}
+}
+
+// Over HTTP the refusal is the same -32602 with the same explanation.
+func TestHTTP_read_only_mode_explains_a_hidden_tool(t *testing.T) {
+	f, cp := newFakeCashPilot(t, map[string]string{"GET /api/workers": `[]`})
+	h, err := HTTPHandler(NewServer(cp, Options{ReadOnly: true}), HTTPOptions{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	srv := httptest.NewServer(h)
+	t.Cleanup(srv.Close)
+	for _, tc := range []struct{ name, want string }{
+		{"list_workers", "unavailable in read-only mode"},
+		{"no_such_tool", "tool 'no_such_tool' not found: tool not found"},
+	} {
+		body := `{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"` + tc.name + `","arguments":{},"_meta":{` +
+			`"io.modelcontextprotocol/protocolVersion":"2026-07-28",` +
+			`"io.modelcontextprotocol/clientCapabilities":{},` +
+			`"io.modelcontextprotocol/clientInfo":{"name":"t","version":"0"}}}}`
+		code, out := post(t, srv.URL, []byte(body), map[string]string{"Mcp-Method": "tools/call", "Mcp-Name": tc.name})
+		// The SDK answers an unknown tool with HTTP 400; a hidden one must match.
+		if code != http.StatusBadRequest {
+			t.Errorf("%s: status %d, want 400 as for any unknown tool: %s", tc.name, code, out)
+		}
+		if !strings.Contains(out, `"code":-32602`) || !strings.Contains(out, tc.want) {
+			t.Errorf("%s: reply %s, want -32602 and %q", tc.name, out, tc.want)
+		}
+		if tc.name == "no_such_tool" && strings.Contains(out, "read-only") {
+			t.Errorf("unknown tool mentions read-only mode: %s", out)
+		}
+	}
+	if f.count() != 0 {
+		t.Error("a request reached CashPilotClub")
 	}
 }
 

@@ -4,7 +4,6 @@ package app
 
 import (
 	"context"
-	"encoding/json"
 	"fmt"
 	"log"
 
@@ -124,38 +123,33 @@ var hiddenInReadOnly = func() map[string]bool {
 	return m
 }()
 
-// hooksFor returns the server hooks. In read-only mode a call to a tool that
-// mode hides is refused with a message that says why. The SDK would answer
-// only "tool not found", which reads as a broken server. Nothing is
-// registered, so the tool still cannot run.
+// hooksFor returns the server hooks. Full mode adds none.
 func hooksFor(opts Options) *server.Hooks {
 	h := &server.Hooks{}
 	if opts.ReadOnly {
-		h.AddOnRequestInitialization(refuseHiddenTool)
+		h.AddBeforeCallTool(explainHiddenTool)
 	}
 	return h
 }
 
-// refuseHiddenTool runs before the SDK dispatches a message. The SDK answers
-// its error with JSON-RPC code -32600 instead of the -32602 of an unknown
-// tool. That is the only way to replace the SDK's text.
-func refuseHiddenTool(_ context.Context, _ any, message any) error {
-	raw, ok := message.(json.RawMessage)
-	if !ok {
-		return nil
+// readOnlyNote is added to the name of a tool that read-only mode hides.
+// Read-only mode is on when CASHPILOT_READ_ONLY is true, 1, yes or on, or when
+// CASHPILOT_READONLY_API_KEY is the only key set (config.LoadCashPilotConfig).
+const readOnlyNote = " (unavailable in read-only mode: this MCP server exposes only five tools when CASHPILOT_READ_ONLY " +
+	"is set or CASHPILOT_READONLY_API_KEY is the only key; to use this tool, unset CASHPILOT_READ_ONLY " +
+	"and restart the server with CASHPILOT_ADMIN_API_KEY)"
+
+// explainHiddenTool runs after the SDK has validated a tools/call request and
+// before it looks the tool up. For a tool that read-only mode hides, it adds
+// readOnlyNote to the name. That name is not registered, so the SDK still
+// answers with its own "tool '...' not found" error and JSON-RPC code -32602,
+// and the person can see why the tool is missing. mcp-go v1.7.0 has no other
+// way to change the text of that error. Names that no mode has are left as
+// they are.
+func explainHiddenTool(_ context.Context, _ any, req *mcp.CallToolRequest) {
+	if req != nil && hiddenInReadOnly[req.Params.Name] {
+		req.Params.Name += readOnlyNote
 	}
-	var call struct {
-		Method string `json:"method"`
-		Params struct {
-			Name string `json:"name"`
-		} `json:"params"`
-	}
-	if json.Unmarshal(raw, &call) != nil || call.Method != string(mcp.MethodToolsCall) || !hiddenInReadOnly[call.Params.Name] {
-		return nil
-	}
-	return fmt.Errorf("tool '%s' is unavailable in read-only mode: the CashPilotClub read-only key may only read the earnings summary and breakdown, "+
-		"the deployed services, the fleet summary and the health scores, so this server registers only those five tools. "+
-		"To use %s, start the server with CASHPILOT_ADMIN_API_KEY and without CASHPILOT_READ_ONLY=true", call.Params.Name, call.Params.Name)
 }
 
 // mutating names the tools whose calls are logged; filled from the
