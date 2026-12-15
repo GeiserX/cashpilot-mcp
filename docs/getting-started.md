@@ -12,7 +12,7 @@ services:
       - LISTEN_ADDR=0.0.0.0:8081
       - MCP_AUTH_TOKEN=<a long random string>
       - CASHPILOT_URL=http://cashpilot-ui:8080
-      - CASHPILOT_ADMIN_API_KEY=<your CASHPILOT_ADMIN_API_KEY>
+      - CASHPILOT_API_KEY=<your CashPilotClub admin key>
     networks:
       - cashpilot
 
@@ -28,7 +28,7 @@ Inside a container the server has to listen on `0.0.0.0` for the published port 
 
 ### Start it
 
-Save the file above as `docker-compose.yml` in a new, empty folder, for example `cashpilot-mcp`. Do not put it in CashPilotClub's folder: Compose would then treat both as one project, and the removal commands below would also stop CashPilotClub. Then run:
+Save the file above as `docker-compose.yml` in a new, empty folder, for example `cashpilot-mcp`. Do not add the service to CashPilotClub's `docker-compose.yml` or put the file in CashPilotClub's folder. `docker compose down` stops every service of the Compose project it acts on, and Compose picks that project from the folder name (or `-p` / `COMPOSE_PROJECT_NAME`) and the file (or `-f`). With its own folder and file, this server is its own project, and the removal commands below reach only it. Then run:
 
 ```sh
 cd cashpilot-mcp
@@ -36,7 +36,7 @@ docker compose up -d
 docker compose logs cashpilot-mcp
 ```
 
-The log ends with `listening on 0.0.0.0:8081/mcp (auth enabled)` when the server is ready.
+The log shows the startup message `... MCP bridge listening on 0.0.0.0:8081/mcp (auth enabled)`. The server prints it before it opens the port, and it does not check that CashPilotClub is reachable or that the key is right. To check both, connect a client to `http://127.0.0.1:8081/mcp` with the bearer token ([MCP client configuration](configuration.md#mcp-client-configuration)) and ask it to call `get_earnings_summary`. The server is ready when the answer is your earnings summary. An error that names 401 means the key is wrong.
 
 ### Use another host port
 
@@ -51,19 +51,19 @@ Keep `LISTEN_ADDR=0.0.0.0:8081`: that is the port inside the container. Run `doc
 
 ### Remove it
 
-In the same folder:
+In this server's own folder, without `-p` or `-f`, so that Compose acts on this server's project only:
 
 ```sh
 docker compose down
 docker image rm drumsergio/cashpilot-mcp:v0.4.1
 ```
 
-`docker compose down` removes only this server's container. It does not remove the `cashpilot_cashpilot_owned` network, because the file marks it `external: true`, so CashPilotClub keeps running. Then delete the folder with `docker-compose.yml`, and remove the server from each MCP client, for example `claude mcp remove cashpilot` in Claude Code.
+`docker compose down` removes the containers of this project, which holds only this server. It does not remove the `cashpilot_cashpilot_owned` network, because the file marks it `external: true`, so CashPilotClub keeps running. Then delete the folder with `docker-compose.yml`, and remove the server from each MCP client, for example `claude mcp remove cashpilot` in Claude Code.
 
 ## Docker (stdio)
 
 ```sh
-docker run -i --rm --network cashpilot_cashpilot_owned -e TRANSPORT=stdio -e CASHPILOT_URL=http://cashpilot-ui:8080 -e CASHPILOT_ADMIN_API_KEY drumsergio/cashpilot-mcp:v0.4.1
+docker run -i --rm --network cashpilot_cashpilot_owned -e TRANSPORT=stdio -e CASHPILOT_URL=http://cashpilot-ui:8080 -e CASHPILOT_API_KEY drumsergio/cashpilot-mcp:v0.4.1
 ```
 
 `--network` takes the same network name as the Compose file above. `--rm` deletes the container when the client stops it. To remove the image too, run `docker image rm drumsergio/cashpilot-mcp:v0.4.1`.
