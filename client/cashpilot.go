@@ -113,7 +113,9 @@ func (e *APIError) Error() string {
 		msg += ". CASHPILOT_ADMIN_API_KEY, CASHPILOT_READONLY_API_KEY, or CASHPILOT_API_KEY is missing or wrong. " +
 			"The key must be the value of CASHPILOT_ADMIN_API_KEY or CASHPILOT_READONLY_API_KEY in the CashPilotClub UI container's environment " +
 			"(its Compose .env or environment:); no CashPilotClub page issues it. " +
-			"If that value was changed, put the new one in this server's environment and restart this server."
+			"If that value was changed, put the new one in this server's configuration and start this server again: " +
+			"with Docker Compose, edit its .env or environment: and run docker compose up -d, because a restart keeps the old environment; " +
+			"over stdio, update the MCP client's configuration and relaunch the client."
 	case e.Status == http.StatusForbidden && e.Detail == "Read-only token":
 		// app/deps.py _require_auth_api; the allowlist is _require_reader's callers.
 		msg += ". The read-only key allows only get_earnings_summary, get_earnings_breakdown, get_fleet_summary, get_health_scores and list_deployed_services. " +
