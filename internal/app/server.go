@@ -4,6 +4,7 @@ package app
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 	"log"
 
@@ -85,6 +86,7 @@ func NewServer(cp *client.Client, opts Options) *server.MCPServer {
 		// Resource contents are the user's own live data.
 		server.WithMethodCacheHints(mcp.MethodResourcesRead, 0, mcp.CacheScopePrivate),
 		server.WithToolHandlerMiddleware(auditMutations),
+		server.WithHooks(hooksFor(opts)),
 	)
 
 	// The read-only key may read these five routes, and no other
@@ -108,6 +110,52 @@ func NewServer(cp *client.Client, opts Options) *server.MCPServer {
 		s.AddTool(tool, handler)
 	}
 	return s
+}
+
+// hiddenInReadOnly names the tools read-only mode leaves unregistered.
+var hiddenInReadOnly = func() map[string]bool {
+	m := map[string]bool{}
+	for _, build := range tools.All() {
+		tool, _ := build(nil)
+		if !tools.ReaderAllowed(tool) {
+			m[tool.Name] = true
+		}
+	}
+	return m
+}()
+
+// hooksFor returns the server hooks. In read-only mode a call to a tool that
+// mode hides is refused with a message that says why. The SDK would answer
+// only "tool not found", which reads as a broken server. Nothing is
+// registered, so the tool still cannot run.
+func hooksFor(opts Options) *server.Hooks {
+	h := &server.Hooks{}
+	if opts.ReadOnly {
+		h.AddOnRequestInitialization(refuseHiddenTool)
+	}
+	return h
+}
+
+// refuseHiddenTool runs before the SDK dispatches a message. The SDK answers
+// its error with JSON-RPC code -32600 instead of the -32602 of an unknown
+// tool. That is the only way to replace the SDK's text.
+func refuseHiddenTool(_ context.Context, _ any, message any) error {
+	raw, ok := message.(json.RawMessage)
+	if !ok {
+		return nil
+	}
+	var call struct {
+		Method string `json:"method"`
+		Params struct {
+			Name string `json:"name"`
+		} `json:"params"`
+	}
+	if json.Unmarshal(raw, &call) != nil || call.Method != string(mcp.MethodToolsCall) || !hiddenInReadOnly[call.Params.Name] {
+		return nil
+	}
+	return fmt.Errorf("tool '%s' is unavailable in read-only mode: the CashPilotClub read-only key may only read the earnings summary and breakdown, "+
+		"the deployed services, the fleet summary and the health scores, so this server registers only those five tools. "+
+		"To use %s, start the server with CASHPILOT_ADMIN_API_KEY and without CASHPILOT_READ_ONLY=true", call.Params.Name, call.Params.Name)
 }
 
 // mutating names the tools whose calls are logged; filled from the

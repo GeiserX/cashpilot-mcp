@@ -389,6 +389,39 @@ func TestTools_read_only_mode_refuses_a_hidden_tool(t *testing.T) {
 	}
 }
 
+// A tool that read-only mode hides must say why it is missing, not just
+// "tool not found", so the person knows the server works and what to change.
+func TestTools_read_only_mode_names_itself_when_refusing_a_hidden_tool(t *testing.T) {
+	f, cp := newFakeCashPilot(t, map[string]string{"GET /api/workers": `[]`, "POST /api/collect": `{}`})
+	p := newStdioPeer(t, NewServer(cp, Options{ReadOnly: true}))
+	for i, name := range []string{"list_workers", "trigger_collection"} {
+		params := modernMeta()
+		params["name"] = name
+		params["arguments"] = map[string]any{}
+		r := p.call(i+1, "tools/call", params)
+		if r.Error == nil {
+			t.Fatalf("%s ran in read-only mode: %s", name, r.Result)
+		}
+		for _, want := range []string{name, "read-only mode", "CASHPILOT_ADMIN_API_KEY"} {
+			if !strings.Contains(r.Error.Message, want) {
+				t.Errorf("%s refusal %q does not mention %q", name, r.Error.Message, want)
+			}
+		}
+	}
+	if f.count() != 0 {
+		t.Error("a request reached CashPilotClub")
+	}
+
+	// A name that no mode has stays the SDK's plain "not found".
+	params := modernMeta()
+	params["name"] = "no_such_tool"
+	params["arguments"] = map[string]any{}
+	r := p.call(9, "tools/call", params)
+	if r.Error == nil || strings.Contains(r.Error.Message, "read-only") {
+		t.Errorf("unknown tool answered %+v, want a plain not-found error", r.Error)
+	}
+}
+
 func TestTools_mutating_calls_are_audited_without_env_values(t *testing.T) {
 	var buf bytes.Buffer
 	log.SetOutput(&buf)
