@@ -1,5 +1,7 @@
 # Configuration
 
+`CASHPILOT_ADMIN_API_KEY` and `CASHPILOT_READONLY_API_KEY` are read from the first release after v0.4.1 and in a local build of `main`. v0.4.1, the current npm and Docker release, reads only `CASHPILOT_API_KEY` and `CASHPILOT_READ_ONLY`.
+
 | Variable                     | Default                 | Description |
 |------------------------------|-------------------------|-------------|
 | `CASHPILOT_URL`              | `http://localhost:8080` | CashPilotClub instance URL (without trailing `/`) |

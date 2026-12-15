@@ -33,12 +33,14 @@ Speaks MCP 2026-07-28 and every earlier revision down to 2024-11-05 from the sam
 
 ## Install
 
-Every snippet runs the npm package over stdio. Set `CASHPILOT_ADMIN_API_KEY` for full control, or set `CASHPILOT_READONLY_API_KEY` for read-only access (which enables read-only mode automatically and exposes only the five read tools: earnings summary and breakdown, deployed services, fleet summary and health scores). The legacy `CASHPILOT_API_KEY` variable is still accepted. Never use the fleet key.
+Every snippet runs the npm package over stdio. Put the CashPilotClub admin key in `CASHPILOT_API_KEY` for full control. For read-only access, put the read-only key there instead and add `CASHPILOT_READ_ONLY=true`: the server then exposes only the five read tools (earnings summary and breakdown, deployed services, fleet summary and health scores). Never use the fleet key.
+
+v0.4.1, the current npm and Docker release, reads the key only from `CASHPILOT_API_KEY`. The separate `CASHPILOT_ADMIN_API_KEY` and `CASHPILOT_READONLY_API_KEY` variables in [Configuration](https://github.com/GeiserX/cashpilot-mcp/blob/main/docs/configuration.md) work from the first release after v0.4.1, which still accepts `CASHPILOT_API_KEY`.
 
 **Claude Code**
 
 ```sh
-claude mcp add --transport stdio cashpilot --env CASHPILOT_URL=http://localhost:8080 --env CASHPILOT_ADMIN_API_KEY=<key> -- npx -y cashpilot-mcp
+claude mcp add --transport stdio cashpilot --env CASHPILOT_URL=http://localhost:8080 --env CASHPILOT_API_KEY=<key> -- npx -y cashpilot-mcp
 ```
 
 **Claude Desktop** (`claude_desktop_config.json`) and **Cursor** (`~/.cursor/mcp.json` or `.cursor/mcp.json`)
@@ -51,7 +53,7 @@ claude mcp add --transport stdio cashpilot --env CASHPILOT_URL=http://localhost:
       "args": ["-y", "cashpilot-mcp"],
       "env": {
         "CASHPILOT_URL": "http://localhost:8080",
-        "CASHPILOT_ADMIN_API_KEY": "<key>"
+        "CASHPILOT_API_KEY": "<key>"
       }
     }
   }
@@ -70,7 +72,7 @@ claude mcp add --transport stdio cashpilot --env CASHPILOT_URL=http://localhost:
       "type": "stdio",
       "command": "npx",
       "args": ["-y", "cashpilot-mcp"],
-      "env": { "CASHPILOT_URL": "http://localhost:8080", "CASHPILOT_ADMIN_API_KEY": "${input:cashpilot-key}" }
+      "env": { "CASHPILOT_URL": "http://localhost:8080", "CASHPILOT_API_KEY": "${input:cashpilot-key}" }
     }
   }
 }
@@ -82,7 +84,7 @@ claude mcp add --transport stdio cashpilot --env CASHPILOT_URL=http://localhost:
 [mcp_servers.cashpilot]
 command = "npx"
 args = ["-y", "cashpilot-mcp"]
-env = { CASHPILOT_URL = "http://localhost:8080", CASHPILOT_ADMIN_API_KEY = "<key>" }
+env = { CASHPILOT_URL = "http://localhost:8080", CASHPILOT_API_KEY = "<key>" }
 ```
 
 Docker, the HTTP server and local builds are in [Getting started](https://github.com/GeiserX/cashpilot-mcp/blob/main/docs/getting-started.md); every variable is in [Configuration](https://github.com/GeiserX/cashpilot-mcp/blob/main/docs/configuration.md).
