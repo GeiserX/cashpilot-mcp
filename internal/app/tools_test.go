@@ -2,6 +2,7 @@ package app
 
 import (
 	"bytes"
+	"context"
 	"encoding/json"
 	"io"
 	"log"
@@ -15,6 +16,8 @@ import (
 	"testing"
 
 	"github.com/geiserx/cashpilot-mcp/client"
+	"github.com/mark3labs/mcp-go/mcp"
+	"github.com/mark3labs/mcp-go/server"
 )
 
 // expectedTools pins every tool's hints. A new tool fails this test until
@@ -383,6 +386,118 @@ func TestTools_read_only_mode_refuses_a_hidden_tool(t *testing.T) {
 	r := p.call(1, "tools/call", params)
 	if r.Error == nil && !strings.Contains(string(r.Result), `"isError":true`) {
 		t.Fatalf("remove_service ran in read-only mode: %s", r.Result)
+	}
+	if f.count() != 0 {
+		t.Error("a request reached CashPilotClub")
+	}
+}
+
+// A tool that read-only mode hides answers exactly as an unknown tool does:
+// the SDK's -32602 and "tool '<name>' not found", quoting the name the client
+// sent. No hook may rewrite that name, because later hooks, tracing attributes
+// and clients that parse the message key on it. The reason the tool is missing
+// reaches the client in the server instructions instead.
+func TestTools_read_only_mode_keeps_the_tool_name_and_explains_in_instructions(t *testing.T) {
+	f, cp := newFakeCashPilot(t, map[string]string{"GET /api/workers": `[]`, "POST /api/collect": `{}`})
+	s := NewServer(cp, Options{ReadOnly: true})
+	hooks := s.GetHooks()
+	if hooks == nil {
+		hooks = &server.Hooks{}
+		server.WithHooks(hooks)(s)
+	}
+	var seen []string
+	hooks.AddBeforeCallTool(func(_ context.Context, _ any, req *mcp.CallToolRequest) {
+		seen = append(seen, req.Params.Name)
+	})
+	p := newStdioPeer(t, s)
+
+	names := []string{"list_workers", "trigger_collection", "no_such_tool"}
+	for i, name := range names {
+		params := modernMeta()
+		params["name"] = name
+		params["arguments"] = map[string]any{}
+		r := p.call(i+1, "tools/call", params)
+		if r.Error == nil {
+			t.Fatalf("%s ran in read-only mode: %s", name, r.Result)
+		}
+		want := "tool '" + name + "' not found: tool not found"
+		if r.Error.Code != -32602 || r.Error.Message != want {
+			t.Errorf("%s answered %d %q, want -32602 %q", name, r.Error.Code, r.Error.Message, want)
+		}
+	}
+	if strings.Join(seen, ",") != strings.Join(names, ",") {
+		t.Errorf("a later before-call hook saw %q, want the names sent %q", seen, names)
+	}
+	if f.count() != 0 {
+		t.Error("a request reached CashPilotClub")
+	}
+
+	r := p.call(9, "server/discover", modernMeta())
+	var disc struct {
+		Instructions string `json:"instructions"`
+	}
+	_ = json.Unmarshal(r.Result, &disc)
+	for _, want := range []string{"only five tools", "CASHPILOT_READ_ONLY is enabled",
+		"CASHPILOT_READONLY_API_KEY is selected", "not found", "unset CASHPILOT_READ_ONLY", "CASHPILOT_ADMIN_API_KEY"} {
+		if !strings.Contains(disc.Instructions, want) {
+			t.Errorf("read-only instructions do not say %q: %q", want, disc.Instructions)
+		}
+	}
+	if strings.Contains(instructions, "only five tools") {
+		t.Error("full-mode instructions describe read-only mode")
+	}
+}
+
+// Protocol errors come before any tool lookup: a hidden tool called with an
+// unsupported protocol version gets the SDK's unsupported-version error, the
+// same as in full mode, and no read-only text.
+func TestTools_read_only_mode_keeps_protocol_errors(t *testing.T) {
+	for _, readOnly := range []bool{false, true} {
+		f, cp := newFakeCashPilot(t, map[string]string{"GET /api/workers": `[]`})
+		p := newStdioPeer(t, NewServer(cp, Options{ReadOnly: readOnly}))
+		params := modernMeta()
+		params["_meta"].(map[string]any)["io.modelcontextprotocol/protocolVersion"] = "2099-01-01"
+		params["name"] = "list_workers"
+		params["arguments"] = map[string]any{}
+		r := p.call(1, "tools/call", params)
+		if r.Error == nil || r.Error.Code != -32022 || strings.Contains(r.Error.Message, "read-only") {
+			t.Errorf("readOnly=%v: unsupported version answered %+v / %s, want -32022 without read-only text", readOnly, r.Error, r.Result)
+		}
+		if f.count() != 0 {
+			t.Errorf("readOnly=%v: a request reached CashPilotClub", readOnly)
+		}
+	}
+}
+
+// Over HTTP a hidden tool gets the same -32602 and the same SDK text as an
+// unknown tool, with the name the client sent.
+func TestHTTP_read_only_mode_answers_a_hidden_tool_as_not_found(t *testing.T) {
+	f, cp := newFakeCashPilot(t, map[string]string{"GET /api/workers": `[]`})
+	h, err := HTTPHandler(NewServer(cp, Options{ReadOnly: true}), HTTPOptions{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	srv := httptest.NewServer(h)
+	t.Cleanup(srv.Close)
+	for _, tc := range []struct{ name, want string }{
+		{"list_workers", "tool 'list_workers' not found: tool not found"},
+		{"no_such_tool", "tool 'no_such_tool' not found: tool not found"},
+	} {
+		body := `{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"` + tc.name + `","arguments":{},"_meta":{` +
+			`"io.modelcontextprotocol/protocolVersion":"2026-07-28",` +
+			`"io.modelcontextprotocol/clientCapabilities":{},` +
+			`"io.modelcontextprotocol/clientInfo":{"name":"t","version":"0"}}}}`
+		code, out := post(t, srv.URL, []byte(body), map[string]string{"Mcp-Method": "tools/call", "Mcp-Name": tc.name})
+		// The SDK answers an unknown tool with HTTP 400; a hidden one must match.
+		if code != http.StatusBadRequest {
+			t.Errorf("%s: status %d, want 400 as for any unknown tool: %s", tc.name, code, out)
+		}
+		if !strings.Contains(out, `"code":-32602`) || !strings.Contains(out, tc.want) {
+			t.Errorf("%s: reply %s, want -32602 and %q", tc.name, out, tc.want)
+		}
+		if strings.Contains(out, "read-only") {
+			t.Errorf("%s: the error changes the SDK text: %s", tc.name, out)
+		}
 	}
 	if f.count() != 0 {
 		t.Error("a request reached CashPilotClub")
