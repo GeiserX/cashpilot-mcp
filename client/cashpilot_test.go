@@ -799,3 +799,16 @@ func TestAPIError_UnauthorizedNamesAdminAndReadOnlyKeys(t *testing.T) {
 		}
 	}
 }
+
+// A wrong or rotated key must say where the right value lives, not only
+// which variables were read: CashPilotClub has no page that issues these
+// keys; they are its UI container's environment variables.
+func TestAPIError_UnauthorizedSaysWhereToGetTheKey(t *testing.T) {
+	msg := (&APIError{Status: http.StatusUnauthorized, Detail: "Not authenticated"}).Error()
+	for _, want := range []string{"CashPilotClub UI container", "environment", "docker compose up -d",
+		"a restart keeps the old environment", "relaunch the client"} {
+		if !strings.Contains(msg, want) {
+			t.Errorf("401 error %q missing %q", msg, want)
+		}
+	}
+}

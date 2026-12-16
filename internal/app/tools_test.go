@@ -578,3 +578,38 @@ func TestInstructions_do_not_call_every_amount_usd(t *testing.T) {
 		t.Error("instructions should point at the currency field")
 	}
 }
+
+// A rejected key reaches the assistant as a tool error that says where the
+// right key lives, and never echoes the key that was sent.
+func TestTools_rejected_key_says_where_the_key_comes_from(t *testing.T) {
+	const key = "cp-test-key-4f1d9a"
+	var gotAuth string
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		gotAuth = r.Header.Get("Authorization")
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusUnauthorized)
+		_, _ = w.Write([]byte(`{"detail":"Not authenticated"}`))
+	}))
+	t.Cleanup(srv.Close)
+
+	res := callTool(t, client.NewClient(srv.URL, key), Options{}, "get_earnings_summary", map[string]any{})
+	if gotAuth != "Bearer "+key {
+		t.Fatalf("CashPilotClub got Authorization %q, want the supplied key", gotAuth)
+	}
+	if !res.IsError {
+		t.Fatalf("a 401 is not a tool error: %+v", res)
+	}
+	var text strings.Builder
+	for _, c := range res.Content {
+		text.WriteString(c.Text)
+	}
+	out := text.String() + string(res.StructuredContent)
+	for _, want := range []string{"401", "CashPilotClub UI container", "docker compose up -d"} {
+		if !strings.Contains(out, want) {
+			t.Errorf("401 tool error %q does not mention %q", out, want)
+		}
+	}
+	if strings.Contains(out, key) {
+		t.Errorf("401 tool error echoes the supplied key: %q", out)
+	}
+}
