@@ -36,7 +36,7 @@ docker compose -p cashpilot-mcp -f docker-compose.yml up -d
 docker compose -p cashpilot-mcp -f docker-compose.yml logs cashpilot-mcp
 ```
 
-The log shows the startup message `... MCP bridge listening on 0.0.0.0:8081/mcp (auth enabled)`. The server prints it before it opens the port, and it does not check that CashPilotClub is reachable or that the key is right. To check both, connect a client to `http://127.0.0.1:8081/mcp` with the bearer token ([MCP client configuration](configuration.md#mcp-client-configuration)) and ask it to call `get_earnings_summary`. The server is ready when the answer is your earnings summary. If the MCP endpoint returns HTTP 401, check the client's bearer token against `MCP_AUTH_TOKEN`. If the earnings tool reports a CashPilotClub 401 (`CashPilotClub answered 401`), check the bridge's `CASHPILOT_API_KEY`.
+The log shows the startup message `... MCP bridge listening on 0.0.0.0:8081/mcp (auth enabled)`. The server prints it before it opens the port, and it does not check that CashPilotClub is reachable or that the key is right. To check both, connect a client to `http://127.0.0.1:8081/mcp` with the bearer token ([MCP client configuration](configuration.md#mcp-client-configuration)) and ask it to call `get_earnings_summary`. The server is ready when the answer is your earnings summary. If the MCP endpoint returns HTTP 401, check the client's bearer token against `MCP_AUTH_TOKEN`. If the earnings tool reports a 401 from CashPilotClub (v0.4.1 says `CashPilot answered 401`), check the bridge's `CASHPILOT_API_KEY`.
 
 ### Use another host port
 
