@@ -1,5 +1,7 @@
 # Configuration
 
+Key selection differs between versions. v0.4.1, the current npm and Docker release, takes the key only from `CASHPILOT_API_KEY` and ignores `CASHPILOT_ADMIN_API_KEY` and `CASHPILOT_READONLY_API_KEY`; only `CASHPILOT_READ_ONLY` turns on read-only mode there. A build of `main` selects the key as the table below describes. `CASHPILOT_API_KEY` works in both. `CASHPILOT_URL`, `TRANSPORT`, `LISTEN_ADDR`, `MCP_AUTH_TOKEN` and `MCP_ALLOWED_ORIGINS` work the same in both.
+
 | Variable                     | Default                 | Description |
 |------------------------------|-------------------------|-------------|
 | `CASHPILOT_URL`              | `http://localhost:8080` | CashPilotClub instance URL (without trailing `/`) |
