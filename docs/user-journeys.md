@@ -29,7 +29,7 @@ The last run was the December 2026 test-as-user run. Round 1 ran on 2026-12-15 a
 | --- | --- | --- |
 | stdio through npm | `npx -y cashpilot-mcp`, from the README | The released package 0.4.1 |
 | HTTP in Docker | The "Docker Compose (HTTP)" section of [Getting started](getting-started.md) | The `drumsergio/cashpilot-mcp:v0.4.1` image |
-| The server built from source | [Getting started](getting-started.md) | A build of the walked commit, because the read-only key support is not in 0.4.1 yet |
+| The server built from source | [Getting started](getting-started.md) | A build of the walked commit, because the split key names (`CASHPILOT_ADMIN_API_KEY` / `CASHPILOT_READONLY_API_KEY`) are not in 0.4.1 yet |
 | The docs | The [README](../README.md) and the pages in `docs/` | GitHub in round 1. A local copy of the fixed docs in the re-walks. |
 
 ## Personas
@@ -111,7 +111,7 @@ On the combined branch, `go test -race ./...` passes all 7 packages, and `node -
 | --- | --- | --- | --- | --- |
 | F131 residual | minor | A client that calls a hidden tool before it reads the instructions still gets only "Tool 'get_service_logs' not found on server.", with no read-only hint. rw-mcp-b saw this. mcp-go v1.7.0 has no hook to change that one message. | The owner decides: a small patch to the SDK's missing-tool message, or hidden stub tools that explain the refusal. | `NEEDS-FIX`, owner decision |
 | F129 | minor | `list_available_services` takes no filter. To find Pi apps that need only an email and a password, the agent had to filter 66 entries itself. | A filter on the CashPilotClub catalog endpoint in the CashPilot repo, then an argument on the tool here. | `NEEDS-FIX` |
-| F113 release | part of F113 (blocker) | The docs fix makes 0.4.1 work. The newer key names and read-only mode on `main` work for npm and Docker users only after a new release and a new image pin. | The owner publishes the release. | Open |
+| F113 release | part of F113 (blocker) | The docs fix makes 0.4.1 work (including `CASHPILOT_READ_ONLY`, which 0.4.1 already reads). The newer split key names (`CASHPILOT_ADMIN_API_KEY` / `CASHPILOT_READONLY_API_KEY`) on `main` work for npm and Docker users only after a new release and a new image pin. | The owner publishes the release. | Open |
 
 ### Still open
 
@@ -127,7 +127,7 @@ On the combined branch, `go test -race ./...` passes all 7 packages, and `node -
 - mcp-a J3, the HTTP service in Docker, was not reached because of the port clash in the test setup. It was not walked again, so the F127 and F128 fixes have review evidence only.
 - mcp-a J4 and mcp-b J1 to J4 were not walked again.
 - The re-walks covered 4 of the 10 journeys.
-- Read-only mode is not in the released 0.4.1. mcp-b and rw-mcp-b used a build from source, so read-only mode through npm or Docker was not tested.
+- The released 0.4.1 reads `CASHPILOT_READ_ONLY` and passes it to tool registration, so read-only mode does not need a new release; however, mcp-b and rw-mcp-b used a build from source, so read-only mode through npm or Docker was not tested.
 - No walker called a tool that starts, stops, restarts, deploys or removes a service. Those tools would start earning apps and share the machine's connection.
 - The server had one worker and no earnings, so every amount was 0.
 - Shortcuts and test setup problems in the walks:
