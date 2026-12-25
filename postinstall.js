@@ -18,7 +18,7 @@ const https = require("https");
 const path = require("path");
 
 const VERSION = require("./package.json").version;
-const REPO = "GeiserX/cashpilot-mcp";
+const REPO = "GeiserX/cashpilotclub-mcp";
 const BIN_NAME = process.platform === "win32" ? "cashpilot-mcp.exe" : "cashpilot-mcp";
 const BIN_DIR = path.join(__dirname, "bin");
 const BIN_PATH = path.join(BIN_DIR, BIN_NAME);

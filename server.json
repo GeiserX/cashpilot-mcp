@@ -4,14 +4,14 @@
   "title": "CashPilotClub",
   "description": "MCP server for CashPilotClub: earnings, fleet health and control of bandwidth, DePIN and mining earners",
   "repository": {
-    "url": "https://github.com/GeiserX/cashpilot-mcp",
+    "url": "https://github.com/GeiserX/cashpilotclub-mcp",
     "source": "github",
     "id": "1198347321"
   },
-  "websiteUrl": "https://github.com/GeiserX/cashpilot-mcp",
+  "websiteUrl": "https://github.com/GeiserX/cashpilotclub-mcp",
   "icons": [
     {
-      "src": "https://raw.githubusercontent.com/GeiserX/CashPilot/main/docs/images/icon.svg",
+      "src": "https://raw.githubusercontent.com/GeiserX/CashPilotClub/main/docs/images/icon.svg",
       "mimeType": "image/svg+xml",
       "sizes": [
         "any"

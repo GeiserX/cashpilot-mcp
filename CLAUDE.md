@@ -1,24 +1,24 @@
-# CLAUDE.md — CashPilot MCP
+# CLAUDE.md — CashPilotClub MCP
 
 ## Project Overview
 
-MCP Server for CashPilot — monitor passive income earnings, manage services, and control fleet workers via MCP.
+MCP Server for CashPilotClub — monitor passive income earnings, manage services, and control fleet workers via MCP.
 
-- **Repo:** [GeiserX/cashpilot-mcp](https://github.com/GeiserX/cashpilot-mcp)
+- **Repo:** [GeiserX/cashpilotclub-mcp](https://github.com/GeiserX/cashpilotclub-mcp)
 - **Language:** Go
 - **License:** GPL-3.0
-- **Parent project:** [GeiserX/CashPilot](https://github.com/GeiserX/CashPilot)
+- **Parent project:** [GeiserX/CashPilotClub](https://github.com/GeiserX/CashPilotClub)
 
 ## Architecture
 
-MCP (Model Context Protocol) server built in Go. Exposes tools and resources for AI assistants to interact with CashPilot functionality.
+MCP (Model Context Protocol) server built in Go. Exposes tools and resources for AI assistants to interact with CashPilotClub functionality.
 
 ### Key Files
 
 - `cmd/server/main.go`: Entry point: config, stdio or HTTP transport
 - `internal/app/`: Server assembly (`NewServer`), HTTP hardening, protocol smoke tests
 - `internal/tools/`, `internal/resources/`: MCP tools and resources
-- `client/`: CashPilot REST client (slug validation, response caps)
+- `client/`: CashPilotClub REST client (slug validation, response caps)
 - `Dockerfile` — Container build
 
 ## Development

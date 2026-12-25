@@ -1,7 +1,7 @@
 # Development
 
 <p>
-  <a href="https://codecov.io/gh/GeiserX/cashpilot-mcp"><img src="https://codecov.io/gh/GeiserX/cashpilot-mcp/graph/badge.svg" alt="codecov"/></a>
+  <a href="https://codecov.io/gh/GeiserX/cashpilotclub-mcp"><img src="https://codecov.io/gh/GeiserX/cashpilotclub-mcp/graph/badge.svg" alt="codecov"/></a>
   <img src="https://img.shields.io/badge/Go-1.25-blue?style=flat-square&logo=go&logoColor=white" alt="Go"/>
 </p>
 
@@ -11,9 +11,9 @@ Tested with [Inspector](https://modelcontextprotocol.io/docs/tools/inspector) an
 
 ## Contributing
 
-Feel free to dive in! [Open an issue](https://github.com/GeiserX/cashpilot-mcp/issues/new) or submit PRs.
+Feel free to dive in! [Open an issue](https://github.com/GeiserX/cashpilotclub-mcp/issues/new) or submit PRs.
 
-cashpilot-mcp follows the [Contributor Covenant](http://contributor-covenant.org/version/2/1/) Code of Conduct.
+CashPilotClub MCP follows the [Contributor Covenant](http://contributor-covenant.org/version/2/1/) Code of Conduct.
 
 ## Maintainers
 
@@ -21,7 +21,7 @@ cashpilot-mcp follows the [Contributor Covenant](http://contributor-covenant.org
 
 ## Credits
 
-[CashPilotClub](https://github.com/GeiserX/CashPilot) -- self-hosted dashboard for every earner and every box
+[CashPilotClub](https://github.com/GeiserX/CashPilotClub) -- self-hosted dashboard for every earner and every box
 
 [MCP-GO](https://github.com/mark3labs/mcp-go) -- modern MCP implementation
 

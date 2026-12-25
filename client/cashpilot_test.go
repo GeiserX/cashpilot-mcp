@@ -166,7 +166,7 @@ func TestDo_quotes_fastapi_detail_in_error_message(t *testing.T) {
 	}
 }
 
-// The hint after a 403 or 404 names what is wrong, from CashPilot's detail
+// The hint after a 403 or 404 names what is wrong, from CashPilotClub's detail
 // (app/deps.py for the 403s, app/main.py "Worker not found" for the 404).
 func TestDo_hint_matches_the_refusal(t *testing.T) {
 	cases := []struct {
@@ -220,7 +220,7 @@ func TestDo_never_echoes_a_non_json_error_body(t *testing.T) {
 }
 
 // The 409 the web dashboard answers when a deploy would replace a running
-// container (CashPilot 3.0, app/main.py _ask_deploy_confirmation).
+// container (CashPilotClub 3.0, app/main.py _ask_deploy_confirmation).
 const confirmDeployTargetsBody = `{"detail":{"error":"confirm_deploy_targets",` +
 	`"message":"Replace these containers for honeygain on box-1?\n\nInstance 1 (0123456789ab)\nProxied copy 3 (abcdef012345)",` +
 	`"expected_containers":{"1":"0123456789abcdef","2":"none","p3":"abcdef0123456789","../x":"0123456789ab","4":"NOT-AN-ID"}}}`
@@ -694,7 +694,7 @@ func TestServiceMethods_refuse_invalid_slugs_without_a_request(t *testing.T) {
 		}
 	}
 	if sent {
-		t.Error("a request reached CashPilot for an invalid slug")
+		t.Error("a request reached CashPilotClub for an invalid slug")
 	}
 	for _, ok := range []string{"honeygain", "sentinel-dvpn", "proxybase-xyz", "earnfm", "a.b_c"} {
 		if err := ValidateSlug(ok); err != nil {

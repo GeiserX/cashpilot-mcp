@@ -6,9 +6,9 @@
   "license": "GPL-3.0-or-later",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/GeiserX/cashpilot-mcp.git"
+    "url": "git+https://github.com/GeiserX/cashpilotclub-mcp.git"
   },
-  "homepage": "https://github.com/GeiserX/cashpilot-mcp",
+  "homepage": "https://github.com/GeiserX/cashpilotclub-mcp",
   "author": "GeiserX",
   "keywords": [
     "mcp",
