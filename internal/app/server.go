@@ -1,4 +1,4 @@
-// Package app assembles the CashPilot MCP server: it registers the resources
+// Package app assembles the CashPilotClub MCP server: it registers the resources
 // and tools on an MCPServer so main and the tests build the exact same thing.
 package app
 
@@ -21,9 +21,9 @@ const Name = "cashpilot-mcp"
 
 // Options configures the server.
 type Options struct {
-	// ReadOnly registers only the tools and resources CashPilot's read-only
+	// ReadOnly registers only the tools and resources CashPilotClub's read-only
 	// key may read (tools.ReaderAllowed). None of them changes anything, so a
-	// prompt injected into CashPilot's data cannot stop, remove or deploy
+	// prompt injected into CashPilotClub's data cannot stop, remove or deploy
 	// anything, and none of them always fails with that key.
 	ReadOnly bool
 }
@@ -67,9 +67,9 @@ func NewServer(cp *client.Client, opts Options) *server.MCPServer {
 		version.Version,
 		server.WithTitle("CashPilotClub"),
 		server.WithDescription("Monitor passive-income earnings and manage the services and workers of a CashPilotClub fleet."),
-		server.WithWebsiteURL("https://github.com/GeiserX/cashpilot-mcp"),
+		server.WithWebsiteURL("https://github.com/GeiserX/cashpilotclub-mcp"),
 		server.WithIcons(mcp.Icon{
-			Src:      "https://raw.githubusercontent.com/GeiserX/CashPilot/main/docs/images/icon.svg",
+			Src:      "https://raw.githubusercontent.com/GeiserX/CashPilotClub/main/docs/images/icon.svg",
 			MIMEType: "image/svg+xml",
 			Sizes:    []string{"any"},
 		}),
@@ -79,7 +79,7 @@ func NewServer(cp *client.Client, opts Options) *server.MCPServer {
 		server.WithResourceRecovery(),
 		server.WithInputSchemaValidation(),
 		server.WithStrictInputSchemaDefault(),
-		// Text plus structuredContent of the largest CashPilot response.
+		// Text plus structuredContent of the largest CashPilotClub response.
 		server.WithToolResultSizeLimit(2*client.MaxResponseBytes+(64<<10)),
 		server.WithCacheHints(cacheTTLms, mcp.CacheScopePublic),
 		// Resource contents are the user's own live data.
@@ -88,7 +88,7 @@ func NewServer(cp *client.Client, opts Options) *server.MCPServer {
 	)
 
 	// The read-only key may read these five routes, and no other
-	// (CashPilot app/deps.py _require_reader).
+	// (CashPilotClub app/deps.py _require_reader).
 	resources.RegisterEarningsSummary(s, cp)
 	resources.RegisterEarningsBreakdown(s, cp)
 	resources.RegisterServicesDeployed(s, cp)

@@ -1,24 +1,24 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/GeiserX/cashpilot-mcp/main/docs/images/banner.svg" alt="cashpilot-mcp" width="900"/>
+  <img src="https://raw.githubusercontent.com/GeiserX/cashpilotclub-mcp/main/docs/images/banner.svg" alt="CashPilotClub MCP" width="900"/>
 </p>
 
-<h1 align="center">cashpilot-mcp</h1>
+<h1 align="center">CashPilotClub MCP</h1>
 
 <p align="center">
   <a href="https://www.npmjs.com/package/cashpilot-mcp"><img src="https://img.shields.io/npm/v/cashpilot-mcp?style=flat-square&logo=npm" alt="npm"/></a>
-  <a href="https://github.com/GeiserX/cashpilot-mcp/actions/workflows/ci.yml"><img src="https://github.com/GeiserX/cashpilot-mcp/actions/workflows/ci.yml/badge.svg" alt="CI"/></a>
+  <a href="https://github.com/GeiserX/cashpilotclub-mcp/actions/workflows/ci.yml"><img src="https://github.com/GeiserX/cashpilotclub-mcp/actions/workflows/ci.yml/badge.svg" alt="CI"/></a>
   <a href="https://hub.docker.com/r/drumsergio/cashpilot-mcp"><img src="https://img.shields.io/docker/pulls/drumsergio/cashpilot-mcp?style=flat-square&logo=docker" alt="Docker Pulls"/></a>
-  <a href="https://github.com/GeiserX/cashpilot-mcp/stargazers"><img src="https://img.shields.io/github/stars/GeiserX/cashpilot-mcp?style=flat-square&logo=github" alt="GitHub Stars"/></a>
-  <a href="https://github.com/GeiserX/cashpilot-mcp/blob/main/LICENSE"><img src="https://img.shields.io/github/license/GeiserX/cashpilot-mcp?style=flat-square" alt="License"/></a>
+  <a href="https://github.com/GeiserX/cashpilotclub-mcp/stargazers"><img src="https://img.shields.io/github/stars/GeiserX/cashpilotclub-mcp?style=flat-square&logo=github" alt="GitHub Stars"/></a>
+  <a href="https://github.com/GeiserX/cashpilotclub-mcp/blob/main/LICENSE"><img src="https://img.shields.io/github/license/GeiserX/cashpilotclub-mcp?style=flat-square" alt="License"/></a>
 </p>
 
 <p align="center"><strong>Every earner, every box, one view, for your AI agent.</strong><br><a href="https://cashpilot.club">cashpilot.club</a> · <a href="https://x.com/CashPilotClub">@CashPilotClub on X</a></p>
 
 A small bridge that exposes any CashPilotClub instance as an MCP server. CashPilotClub is the self-hosted dashboard for bandwidth sharing, DePIN, mining, GPU compute and storage earners. With this server, an AI agent can read your earnings and the health of every box, and start, stop or deploy earners on any worker.
 
-It talks to your own [CashPilotClub](https://github.com/GeiserX/CashPilot) instance with its API key, over stdio or Streamable HTTP.
+It talks to your own [CashPilotClub](https://github.com/GeiserX/CashPilotClub) instance with its API key, over stdio or Streamable HTTP.
 
-CashPilot is now CashPilotClub. Only the name changed: the npm package, the `cashpilot-mcp` command, the MCP registry name, the Docker image and the `CASHPILOT_*` variables keep their names.
+CashPilot is now CashPilotClub, and this repository is now `GeiserX/cashpilotclub-mcp`; old links to it redirect. Nothing changes in your setup: the npm package, the `cashpilot-mcp` command, the MCP registry name, the Docker image and the `CASHPILOT_*` variables keep their names.
 
 Speaks MCP 2026-07-28 and every earlier revision down to 2024-11-05 from the same binary: current clients that still use the `initialize` handshake (Claude Code, Claude Desktop, Cursor, VS Code) and 2026-07-28 clients (`server/discover`, stateless requests) both work.
 
@@ -35,7 +35,7 @@ Speaks MCP 2026-07-28 and every earlier revision down to 2024-11-05 from the sam
 
 Every snippet runs the npm package over stdio. Put the CashPilotClub admin key in `CASHPILOT_API_KEY` for full control. For read-only access, put the read-only key there instead and add `CASHPILOT_READ_ONLY=true`: the server then exposes only the five read tools (earnings summary and breakdown, deployed services, fleet summary and health scores). Never use the fleet key.
 
-Key selection differs between versions. v0.4.1, the current npm and Docker release, takes the key only from `CASHPILOT_API_KEY`, and only `CASHPILOT_READ_ONLY` turns on read-only mode. `main` also reads `CASHPILOT_ADMIN_API_KEY` and `CASHPILOT_READONLY_API_KEY` (see [Configuration](https://github.com/GeiserX/cashpilot-mcp/blob/main/docs/configuration.md)) and uses `CASHPILOT_API_KEY` when neither is set. `npx -y cashpilot-mcp` runs whichever version is installed or current on npm, so the snippets use `CASHPILOT_API_KEY`, which works in both.
+Key selection differs between versions. v0.4.1, the current npm and Docker release, takes the key only from `CASHPILOT_API_KEY`, and only `CASHPILOT_READ_ONLY` turns on read-only mode. `main` also reads `CASHPILOT_ADMIN_API_KEY` and `CASHPILOT_READONLY_API_KEY` (see [Configuration](https://github.com/GeiserX/cashpilotclub-mcp/blob/main/docs/configuration.md)) and uses `CASHPILOT_API_KEY` when neither is set. `npx -y cashpilot-mcp` runs whichever version is installed or current on npm, so the snippets use `CASHPILOT_API_KEY`, which works in both.
 
 **Claude Code**
 
@@ -87,7 +87,7 @@ args = ["-y", "cashpilot-mcp"]
 env = { CASHPILOT_URL = "http://localhost:8080", CASHPILOT_API_KEY = "<key>" }
 ```
 
-Docker, the HTTP server and local builds are in [Getting started](https://github.com/GeiserX/cashpilot-mcp/blob/main/docs/getting-started.md); every variable is in [Configuration](https://github.com/GeiserX/cashpilot-mcp/blob/main/docs/configuration.md).
+Docker, the HTTP server and local builds are in [Getting started](https://github.com/GeiserX/cashpilotclub-mcp/blob/main/docs/getting-started.md); every variable is in [Configuration](https://github.com/GeiserX/cashpilotclub-mcp/blob/main/docs/configuration.md).
 
 ## Tools
 
@@ -111,25 +111,25 @@ Docker, the HTTP server and local builds are in [Getting started](https://github
 | `deploy_service` | Deploy with env, hostname, instances; on CashPilotClub 3.0+ a redeploy runs only after the owner agrees (`replace_containers`) | yes, destructive |
 | `remove_service` | Remove a deployment; volumes are kept | yes, destructive |
 
-With more than one worker online, service tools need `worker_id` (from `list_workers`). Resources and details are in [Usage](https://github.com/GeiserX/cashpilot-mcp/blob/main/docs/usage.md).
+With more than one worker online, service tools need `worker_id` (from `list_workers`). Resources and details are in [Usage](https://github.com/GeiserX/cashpilotclub-mcp/blob/main/docs/usage.md).
 
 ## Documentation
 
-- [Getting started](https://github.com/GeiserX/cashpilot-mcp/blob/main/docs/getting-started.md): Docker Compose, npm, local build
-- [Configuration](https://github.com/GeiserX/cashpilot-mcp/blob/main/docs/configuration.md): environment variables and MCP client configuration
-- [Usage](https://github.com/GeiserX/cashpilot-mcp/blob/main/docs/usage.md): resources and tools
-- [Development](https://github.com/GeiserX/cashpilot-mcp/blob/main/docs/development.md): testing, contributing, credits
-- [Related projects](https://github.com/GeiserX/cashpilot-mcp/blob/main/docs/related.md): the family and registry listings
+- [Getting started](https://github.com/GeiserX/cashpilotclub-mcp/blob/main/docs/getting-started.md): Docker Compose, npm, local build
+- [Configuration](https://github.com/GeiserX/cashpilotclub-mcp/blob/main/docs/configuration.md): environment variables and MCP client configuration
+- [Usage](https://github.com/GeiserX/cashpilotclub-mcp/blob/main/docs/usage.md): resources and tools
+- [Development](https://github.com/GeiserX/cashpilotclub-mcp/blob/main/docs/development.md): testing, contributing, credits
+- [Related projects](https://github.com/GeiserX/cashpilotclub-mcp/blob/main/docs/related.md): the family and registry listings
 
 ## Related projects
 
-[CashPilotClub](https://github.com/GeiserX/CashPilot), the self-hosted dashboard for every earner and every box that this server talks to.
+[CashPilotClub](https://github.com/GeiserX/CashPilotClub), the self-hosted dashboard for every earner and every box that this server talks to.
 
-Questions and ideas: [GitHub Discussions](https://github.com/GeiserX/CashPilot/discussions) or the [Discord server](https://discord.gg/UzsZYAh2yk).
+Questions and ideas: [GitHub Discussions](https://github.com/GeiserX/CashPilotClub/discussions) or the [Discord server](https://discord.gg/UzsZYAh2yk).
 
 ## Useful tools & discounts
 
-If you are growing the fleet that CashPilotClub runs, these tools and discounts pair well with cashpilot-mcp:
+If you are growing the fleet that CashPilotClub runs, these tools and discounts pair well with CashPilotClub MCP:
 
 - **[Seeed Studio](https://www.seeedstudio.com/?ref=z9chjIn)** — single-board computers and reComputer mini PCs to run more CashPilotClub workers at home.
 - **[FreshMiners](https://freshminers.com/?ref=35)** — miners and homelab hardware shipped from the EU, for more devices earning in CashPilotClub.
@@ -142,4 +142,4 @@ If you are growing the fleet that CashPilotClub runs, these tools and discounts 
 
 ## License
 
-[GPL-3.0-or-later](https://github.com/GeiserX/cashpilot-mcp/blob/main/LICENSE)
+[GPL-3.0-or-later](https://github.com/GeiserX/cashpilotclub-mcp/blob/main/LICENSE)

@@ -82,7 +82,7 @@ func NewDeployService(c *client.Client) (mcp.Tool, server.ToolHandlerFunc) {
 			}
 			body["instances"] = n
 		}
-		// replace_existing asks CashPilot 3.0 for the containers a redeploy
+		// replace_existing asks CashPilotClub 3.0 for the containers a redeploy
 		// replaces; with nothing running it deploys at once. The owner's yes is
 		// that list sent back as expected_containers (as the dashboard does).
 		body["replace_existing"] = true
@@ -112,7 +112,7 @@ func NewDeployService(c *client.Client) (mcp.Tool, server.ToolHandlerFunc) {
 }
 
 // containersArg reads replace_containers: an object of container ids in the
-// shape CashPilot sent it.
+// shape CashPilotClub sent it.
 func containersArg(raw any) (map[string]string, error) {
 	in, ok := raw.(map[string]any)
 	if !ok {
@@ -132,7 +132,7 @@ func containersArg(raw any) (map[string]string, error) {
 	return out, nil
 }
 
-// needsApproval turns CashPilot 3.0's refusal to replace an existing
+// needsApproval turns CashPilotClub 3.0's refusal to replace an existing
 // container into what the agent can act on: what runs, that the owner must
 // agree, and the replace_containers value that carries the owner's yes.
 func needsApproval(slug string, err error) (string, bool) {

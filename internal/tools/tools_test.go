@@ -826,7 +826,7 @@ func TestDeployService_returns_tool_error_on_api_failure(t *testing.T) {
 	}
 }
 
-// The web dashboard's 409 for a redeploy (CashPilot app/main.py _ask_deploy_confirmation).
+// The web dashboard's 409 for a redeploy (CashPilotClub app/main.py _ask_deploy_confirmation).
 const confirmDeployBody = `{"detail":{"error":"confirm_deploy_targets",` +
 	`"message":"Replace these containers for honeygain on box-1?\n\nInstance 1 (0123456789ab)",` +
 	`"expected_containers":{"p3":"abcdef0123456789","2":"0123456789abcdef","1":"fedcba9876543210","4":"none"}}}`
@@ -861,7 +861,7 @@ func TestDeployService_runs_the_3_0_replace_confirmation(t *testing.T) {
 	)
 	_, handler := NewDeployService(client.NewClient(srv.URL, ""))
 
-	// First call: CashPilot lists what runs and replaces nothing.
+	// First call: CashPilotClub lists what runs and replaces nothing.
 	first, err := handler(context.Background(), makeCallToolRequest("deploy_service",
 		map[string]any{"slug": "honeygain", "instances": 4}))
 	if err != nil {

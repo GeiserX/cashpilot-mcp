@@ -18,7 +18,7 @@ import (
 )
 
 const (
-	// MaxResponseBytes caps one CashPilot response. The largest real payload,
+	// MaxResponseBytes caps one CashPilotClub response. The largest real payload,
 	// the full service catalog, is a few hundred kilobytes.
 	MaxResponseBytes = 4 << 20
 	// maxErrorBytes caps how much of an error body is read to find its detail.
@@ -34,7 +34,7 @@ const (
 	invalidRequestText = "the request was rejected as invalid"
 )
 
-// slugPattern matches every CashPilot catalog slug (honeygain, sentinel-dvpn,
+// slugPattern matches every CashPilotClub catalog slug (honeygain, sentinel-dvpn,
 // proxybase-xyz, ...). It refuses "." and "..", slashes and anything else that
 // could change the meaning of the URL path it is placed in.
 var slugPattern = regexp.MustCompile(`^[a-z0-9][a-z0-9._-]{0,63}$`)
@@ -43,7 +43,7 @@ var slugPattern = regexp.MustCompile(`^[a-z0-9][a-z0-9._-]{0,63}$`)
 // not a catalog slug.
 var ErrInvalidSlug = errors.New("invalid service slug: use the lowercase slug from list_available_services or list_deployed_services, e.g. honeygain")
 
-// ValidateSlug reports whether slug can be sent to CashPilot.
+// ValidateSlug reports whether slug can be sent to CashPilotClub.
 func ValidateSlug(slug string) error {
 	if !slugPattern.MatchString(slug) {
 		return ErrInvalidSlug
@@ -52,7 +52,7 @@ func ValidateSlug(slug string) error {
 }
 
 // Target picks which copy of a service a call acts on. Zero values are left
-// out of the request, so CashPilot applies its own defaults: the only online
+// out of the request, so CashPilotClub applies its own defaults: the only online
 // worker, and the first instance.
 type Target struct {
 	WorkerID int
@@ -68,7 +68,7 @@ func (t Target) apply(q url.Values) {
 	}
 }
 
-// APIError is a non-2xx answer from CashPilot, reduced to what the model can
+// APIError is a non-2xx answer from CashPilotClub, reduced to what the model can
 // act on. The raw body is never kept: it can be a proxy's HTML page.
 type APIError struct {
 	Status int
@@ -84,7 +84,7 @@ type APIError struct {
 	Current string
 }
 
-// The deploy refusals CashPilot 3.0 answers when a deploy would replace a
+// The deploy refusals CashPilotClub 3.0 answers when a deploy would replace a
 // container that already exists on the worker.
 const (
 	// CodeConfirmDeployTargets: the dashboard asks the owner to confirm the
@@ -107,9 +107,9 @@ func (e *APIError) Error() string {
 	}
 	switch {
 	case e.Status == http.StatusUnauthorized:
-		// CashPilot has no page that issues these keys: they are the UI
+		// CashPilotClub has no page that issues these keys: they are the UI
 		// container's own CASHPILOT_ADMIN_API_KEY / CASHPILOT_READONLY_API_KEY
-		// (CashPilot app/auth.py, docs/configuration.md).
+		// (CashPilotClub app/auth.py, docs/configuration.md).
 		msg += ". CASHPILOT_ADMIN_API_KEY, CASHPILOT_READONLY_API_KEY, or CASHPILOT_API_KEY is missing or wrong. " +
 			"The key must be the value of CASHPILOT_ADMIN_API_KEY or CASHPILOT_READONLY_API_KEY in the CashPilotClub UI container's environment " +
 			"(its Compose .env or environment:); no CashPilotClub page issues it. " +
@@ -134,7 +134,7 @@ func (e *APIError) Error() string {
 	return msg
 }
 
-// isWorkerNotFound matches CashPilot's worker 404s by their start: "Worker not
+// isWorkerNotFound matches CashPilotClub's worker 404s by their start: "Worker not
 // found", "Unknown worker 7" and "No such worker, ..." (app/main.py). A service
 // 404 such as "Service 'worker' not found" must fall through to the slug hint.
 func isWorkerNotFound(detail string) bool {
@@ -194,7 +194,7 @@ func (c *Client) do(hc *http.Client, req *http.Request) ([]byte, error) {
 	return b, nil
 }
 
-// transportError keeps the CashPilot URL out of what the model sees. The full
+// transportError keeps the CashPilotClub URL out of what the model sees. The full
 // error, which names the host, goes to the operator's log (stderr).
 func transportError(ctx context.Context, err error) error {
 	log.Printf("CashPilotClub request failed: %v", err)
@@ -208,7 +208,7 @@ func transportError(ctx context.Context, err error) error {
 	return errors.New("could not reach CashPilotClub: check CASHPILOT_URL and that the instance is running")
 }
 
-// codePattern and the two below accept only the shapes CashPilot sends, so
+// codePattern and the two below accept only the shapes CashPilotClub sends, so
 // nothing else from an error body reaches the model.
 var (
 	codePattern        = regexp.MustCompile(`^[a-z][a-z0-9_]{0,63}$`)
@@ -217,7 +217,7 @@ var (
 )
 
 // detailOf pulls FastAPI's detail out of an error body. A string detail is
-// quoted. A dict detail, as CashPilot 3.0 sends for its structured refusals
+// quoted. A dict detail, as CashPilotClub 3.0 sends for its structured refusals
 // ({"error": "...", "message": "...", ...}), gives its message, its error code
 // and the containers it is about: expected_containers for
 // confirm_deploy_targets, current_container for deploy_target_changed. Anything
@@ -274,12 +274,12 @@ func detailOf(body []byte, e *APIError) {
 }
 
 // ErrInvalidContainers is returned before any request is sent for a
-// replacement map that is not one CashPilot sent.
+// replacement map that is not one CashPilotClub sent.
 var ErrInvalidContainers = fmt.Errorf("replace_containers must be the map from CashPilotClub's refusal, copied unchanged: "+
 	"copy number (\"1\", or \"p3\" for a proxied copy) to container id or \"none\", at most %d entries", maxReportedCopies)
 
 // ValidateContainers reports whether m has the shape of the
-// expected_containers map CashPilot sends with confirm_deploy_targets, so it
+// expected_containers map CashPilotClub sends with confirm_deploy_targets, so it
 // can be sent back as the owner's confirmation.
 func ValidateContainers(m map[string]string) error {
 	if len(m) == 0 || len(m) > maxReportedCopies {
@@ -294,7 +294,7 @@ func ValidateContainers(m map[string]string) error {
 }
 
 // containersOf keeps the copy-to-container pairs of expected_containers that
-// look like CashPilot's own, at most maxReportedCopies of them.
+// look like CashPilotClub's own, at most maxReportedCopies of them.
 func containersOf(raw json.RawMessage) map[string]string {
 	var in map[string]json.RawMessage
 	if json.Unmarshal(raw, &in) != nil {
@@ -381,7 +381,7 @@ func (c *Client) GetServicesCatalog(ctx context.Context) ([]byte, error) {
 	return c.doGet(ctx, "/api/services", nil)
 }
 
-// GetServicesAvailable is the catalog without the services CashPilot marks
+// GetServicesAvailable is the catalog without the services CashPilotClub marks
 // broken or gone, with deployed, has_collector and node_count added.
 func (c *Client) GetServicesAvailable(ctx context.Context) ([]byte, error) {
 	return c.doGet(ctx, "/api/services/available", nil)
@@ -396,7 +396,7 @@ func (c *Client) GetWorkers(ctx context.Context) ([]byte, error) {
 }
 
 // GetHealthScores reads the health scores over the last days (1-90); 0 keeps
-// CashPilot's default of 7.
+// CashPilotClub's default of 7.
 func (c *Client) GetHealthScores(ctx context.Context, days int) ([]byte, error) {
 	q := url.Values{}
 	if days > 0 {
