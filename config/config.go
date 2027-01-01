@@ -75,7 +75,7 @@ func LoadCashPilotConfig() CashPilotConfig {
 	readOnly := readOnlyFlag || kind == KeyKindReadOnly
 
 	return CashPilotConfig{
-		// The MCP HTTP listener uses :8081, so it never collides with CashPilot's :8080.
+		// The MCP HTTP listener uses :8081, so it never collides with CashPilotClub's :8080.
 		BaseURL:      getEnv("CASHPILOT_URL", "http://localhost:8080"),
 		APIKey:       apiKey,
 		APIKeySource: source,

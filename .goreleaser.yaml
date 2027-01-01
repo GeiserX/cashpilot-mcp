@@ -3,7 +3,7 @@ project_name: cashpilot-mcp
 release:
   github:
     owner: GeiserX
-    name: cashpilot-mcp
+    name: cashpilotclub-mcp
   draft: false
   prerelease: auto # tag "v0.3.0-rc1" becomes pre-release
 

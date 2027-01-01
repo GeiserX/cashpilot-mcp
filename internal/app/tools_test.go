@@ -109,8 +109,8 @@ func TestTools_every_tool_has_a_title_and_all_four_hints(t *testing.T) {
 	}
 }
 
-// readerTools and readerResources are what CashPilot's read-only key may
-// read: the routes that call _require_reader (CashPilot app/main.py). Every
+// readerTools and readerResources are what CashPilotClub's read-only key may
+// read: the routes that call _require_reader (CashPilotClub app/main.py). Every
 // other route answers that key 403 "Read-only token" (app/deps.py).
 var (
 	readerTools = []string{

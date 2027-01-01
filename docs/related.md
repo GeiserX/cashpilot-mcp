@@ -15,9 +15,9 @@
 
 | Project | Description |
 |---------|-------------|
-| [CashPilotClub](https://github.com/GeiserX/CashPilot) | Self-hosted dashboard and Docker worker for every earner and every box |
-| [CashPilotClub for Android](https://github.com/GeiserX/CashPilot-android) | Android agent that watches the earning apps on your phone and reports them to your fleet |
-| [cashpilot-ha](https://github.com/GeiserX/cashpilot-ha) | Home Assistant custom integration for CashPilotClub earnings and service status |
+| [CashPilotClub](https://github.com/GeiserX/CashPilotClub) | Self-hosted dashboard and Docker worker for every earner and every box |
+| [CashPilotClub for Android](https://github.com/GeiserX/CashPilotClub-android) | Android agent that watches the earning apps on your phone and reports them to your fleet |
+| [CashPilotClub for Home Assistant](https://github.com/GeiserX/cashpilot-ha) | Home Assistant custom integration for CashPilotClub earnings and service status |
 
 ## Other MCP servers by GeiserX
 

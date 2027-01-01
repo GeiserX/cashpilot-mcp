@@ -12,11 +12,11 @@ import (
 	"github.com/mark3labs/mcp-go/server"
 )
 
-// MaxInstances is CashPilot's ceiling on copies of one service per worker
+// MaxInstances is CashPilotClub's ceiling on copies of one service per worker
 // (app/constants.py MAX_INSTANCES).
 const MaxInstances = 10
 
-// Constructor builds one tool against a CashPilot client.
+// Constructor builds one tool against a CashPilotClub client.
 type Constructor func(*client.Client) (mcp.Tool, server.ToolHandlerFunc)
 
 // All lists every tool constructor. tools/list is sorted by name by the SDK,
@@ -49,8 +49,8 @@ func IsReadOnly(t mcp.Tool) bool {
 	return t.Annotations.ReadOnlyHint != nil && *t.Annotations.ReadOnlyHint
 }
 
-// readerTools call the only routes CashPilot's read-only key may use: the
-// ones guarded by _require_reader (CashPilot app/deps.py). Every other route
+// readerTools call the only routes CashPilotClub's read-only key may use: the
+// ones guarded by _require_reader (CashPilotClub app/deps.py). Every other route
 // answers that key 403 "Read-only token", so read-only mode registers only
 // these.
 var readerTools = map[string]bool{
@@ -130,7 +130,7 @@ func intArg(req mcp.CallToolRequest, name string, def, lo, hi int) (int, error) 
 }
 
 // listSchema is an outputSchema whose result holds one field: an array of
-// records or a single object, as CashPilot returns it. It is built from Go
+// records or a single object, as CashPilotClub returns it. It is built from Go
 // values and marshalled, so no field or description can break the JSON.
 func listSchema(field, kind, desc string) mcp.ToolOption {
 	inner := map[string]any{"type": "object", "description": desc}
@@ -145,7 +145,7 @@ func listSchema(field, kind, desc string) mcp.ToolOption {
 	return mcp.WithRawOutputSchema(b)
 }
 
-// structured returns CashPilot's JSON both as structuredContent (under field)
+// structured returns CashPilotClub's JSON both as structuredContent (under field)
 // and as text for clients that read only text content.
 func structured(raw []byte, field, summary string) *mcp.CallToolResult {
 	var v any

@@ -1,7 +1,7 @@
 name: MCP Registry
 
 # Publishes server.json to the official MCP Registry (registry.modelcontextprotocol.io).
-# GitHub's OIDC token proves the workflow runs in GeiserX/cashpilot-mcp, which is what
+# GitHub's OIDC token proves the workflow runs in GeiserX/cashpilotclub-mcp, which is what
 # grants the io.github.GeiserX/* namespace, so there is no token to store or rotate.
 #
 # The release workflow calls this after the npm package is out, because the registry

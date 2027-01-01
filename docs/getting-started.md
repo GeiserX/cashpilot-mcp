@@ -95,13 +95,13 @@ npm install -g cashpilot-mcp
 cashpilot-mcp
 ```
 
-The package downloads the Go binary for your platform from the matching [GitHub release](https://github.com/GeiserX/cashpilot-mcp/releases) and checks its SHA-256 against the `checksums.txt` shipped inside the npm package. It does this at install time, or on first run when the package manager skips install scripts (npm 12, pnpm, Bun).
+The package downloads the Go binary for your platform from the matching [GitHub release](https://github.com/GeiserX/cashpilotclub-mcp/releases) and checks its SHA-256 against the `checksums.txt` shipped inside the npm package. It does this at install time, or on first run when the package manager skips install scripts (npm 12, pnpm, Bun).
 
 ## Local build
 
 ```sh
-git clone https://github.com/GeiserX/cashpilot-mcp
-cd cashpilot-mcp
+git clone https://github.com/GeiserX/cashpilotclub-mcp
+cd cashpilotclub-mcp
 
 # (optional) create .env from the sample
 cp .env.example .env && $EDITOR .env
